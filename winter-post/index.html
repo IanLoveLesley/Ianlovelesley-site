@@ -27,11 +27,38 @@ h1{font-family:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;font-weight:400;font-s
 #paper header,#paper footer{display:flex;gap:16px;align-items:center;justify-content:center;color:#985a42;font:italic 15px Georgia,serif;letter-spacing:.14em;margin-bottom:2em}#paper header:before,#paper header:after,#paper footer:before,#paper footer:after{content:"";height:1px;background:#ba936e66;flex:1}
 #paper footer{margin:2em 0 0}#paper footer svg{width:54px}
 #words:focus{outline:0}#words{font-size:clamp(17px,2.25vw,20px);line-height:2.08;letter-spacing:.035em;text-align:justify;line-break:strict;overflow-wrap:anywhere}
-p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-family:KaiTi,STKaiti,serif}#words p:nth-child(n+3){text-indent:2em}#words p:nth-last-child(-n+2){text-indent:0;text-align:right;margin:0;line-height:1.5;font:italic 18px/1.6 Georgia,serif}#words p:nth-last-child(2){font-size:31px}#words p:last-child{font-size:15px;letter-spacing:.1em}#words p:nth-child(7){border-block:1px solid #b186604f;padding:1em 0;color:#85432f}
+p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-family:KaiTi,STKaiti,serif}#words p:nth-child(n+3){text-indent:2em}#words p:nth-last-child(-n+2){text-indent:0;text-align:right;margin:0;line-height:1.5;font:italic 18px/1.6 Georgia,serif}#words p:nth-last-child(2){font-size:31px}#words p:last-child{font-size:15px;letter-spacing:.1em}
 #close{display:block;margin:24px auto;color:white;background:#122840e6;padding:10px 25px;border-radius:30px;letter-spacing:.1em}
 @media(max-width:540px){#cover{padding-bottom:15vh}#tools{gap:0 8px;font-size:13px}#paper{width:96%;outline-offset:-6px}#reading{padding-top:calc(74px + env(safe-area-inset-top))}#words{line-height:1.98}#paper header{font-size:13px}#envelope{width:min(77vw,48vh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#movie{position:relative;z-index:3;width:min(94%,520px);margin:calc(80px + env(safe-area-inset-top)) auto 0;padding:8px 10px;background:#142a45;border-radius:12px;text-align:center}#movie:not([hidden])+#reading{padding-top:20px}#movie iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:6px}#movie button{font-size:13px;padding:5px 8px}#movie small{display:block;margin:5px 0 0;color:#e9d5b5;line-height:1.75}#tools{z-index:8}#movie a{font-size:13px}#words p:nth-child(7){margin-top:1.4em}@media(max-width:355px){#tools{gap:1px}#tools button{padding:4px}#actions{margin-top:24px}}</style></head><body>
+#movie{position:relative;z-index:3;width:min(94%,520px);margin:calc(80px + env(safe-area-inset-top)) auto 0;padding:8px 10px;background:#142a45;border-radius:12px;text-align:center}#movie:not([hidden])+#reading{padding-top:20px}#movie iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:6px}#movie button{font-size:13px;padding:5px 8px}#movie small{display:block;margin:5px 0 0;color:#e9d5b5;line-height:1.75}#tools{z-index:8}#movie a{font-size:13px}@media(max-width:355px){#tools{gap:1px}#tools button{padding:4px}#actions{margin-top:24px}}
+#paper{width:min(94%,764px);padding:55px clamp(30px,6.2vw,80px) 42px;outline-offset:-12px;outline-color:#b78c5659;background:radial-gradient(ellipse at 50% 20%,#fffcf4 10%,#fcf5e7 70%,#f6ead6);box-shadow:0 19px 74px #0d19365c,0 1px 0 3px #c9b8a3}
+#paper header{margin:0 0 2.25em;letter-spacing:.12em;font:italic 17px Georgia,serif;color:#95523d}
+#paper footer{margin:2.1em 0 0}
+#words{color:#413934;font:normal clamp(17px,1.65vw,19px)/2.08 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;letter-spacing:.025em;text-justify:inter-ideograph}
+#words p{margin-bottom:1.15em}
+#words p:first-child{font-size:1.46em;letter-spacing:.1em;margin:0 0 .14em}#words p:nth-child(2){margin-bottom:1.5em}
+#words p:nth-last-child(2){margin-top:1em}
+#words p:nth-last-child(-n+2){margin-bottom:0}
+.sticker{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 2px #70422530)}
+.pine{width:108px;right:6%;top:55px;transform:rotate(8deg)}
+.holly,.gifts{filter:drop-shadow(2px 0 #fffef5) drop-shadow(-2px 0 #fffef5) drop-shadow(0 2px #fffef5) drop-shadow(0 -2px #fffef5) drop-shadow(0 3px 2px #69443038)}
+.holly{width:69px;left:-13px;top:-12px;transform:rotate(-19deg)}
+.gifts{width:118px;left:10%;bottom:105px;transform:rotate(-5deg)}
+#words p:nth-child(2){max-width:calc(100% - 86px)}
+@media(max-width:660px){
+#reading{padding-top:calc(92px + env(safe-area-inset-top))}
+#paper{width:94%;padding:31px clamp(22px,6.6vw,37px) 30px;outline-offset:-7px}
+#paper header{font-size:14px;letter-spacing:.09em;margin-bottom:1.7em;gap:10px}
+#words{font-size:17px;line-height:1.94;letter-spacing:.018em}
+#words p{margin-bottom:1.07em}
+.pine{width:76px;right:7%;top:65px}
+.holly{width:52px;left:-5px;top:-12px}
+.gifts{width:90px;bottom:91px}
+#words p:nth-child(2){max-width:calc(100% - 62px)}
+}
+@media(max-width:360px){.pine{width:62px}.gifts{width:75px}#words{font-size:16px}}
+</style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="flakes" aria-hidden="true"></canvas>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <main id="cover">
@@ -66,7 +93,28 @@ p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-
 <div id="tools" hidden><button id="toggle"><span id="icon">▷</span>一百万个可能</button><button id="snow">停雪</button><button id="fold">收信</button><div id="progress"></div>
 <div id="notice" role="status" hidden>暂时无法播放。<button id="retry">重新播放</button><a target="_blank" rel="noopener noreferrer" href="https://music.163.com/song?id=29722582">网易云听歌 ↗</a><button id="choose">选本地音频</button><button id="dismiss" aria-label="关闭提示">×</button></div></div>
 <aside id="movie" hidden><div id="player"></div><small id="hint"></small><button id="switch"></button><button id="pick">选本地音频</button><button id="hide">关闭播放器</button></aside>
-<main id="reading" hidden><article id="paper"><header>Happy New Year &nbsp;·&nbsp; 2027</header><div id="words" tabindex="-1"></div><footer><svg viewBox="0 0 80 30" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M0 17Q22 11 40 26C13 7 36 1 40 13C45 1 66 7 40 26Q57 11 80 17"/></svg></footer></article>
+<main id="reading" hidden><article id="paper"><svg class="sticker pine" viewBox="0 0 140 163" aria-hidden="true">
+<g stroke="#fffdf4" stroke-linejoin="round" stroke-width="11" fill="#fffdf4"><path d="M70 8 78 21 92 22 86 35 101 57 93 60 117 91 106 96 131 129 89 136 89 152 53 152 53 135 9 129 33 94 24 91 47 59 39 54 58 30 50 20 64 19Z"/></g>
+<path d="M52 127H89L85 151H56Z" fill="#ad6746"/><path d="M57 140H87M58 145H86" stroke="#7d4032" stroke-width="3"/>
+<g stroke="#234e45" stroke-width="2" stroke-linejoin="round">
+<path fill="#28594b" d="M70 48Q49 92 9 126Q25 135 42 130Q60 141 77 133Q97 139 104 131Q120 133 131 126Q86 86 70 48"/>
+<path fill="#38715b" d="M69 36Q51 62 22 91Q32 100 52 95Q65 105 86 96Q108 101 117 91Q82 60 69 36"/>
+<path fill="#50906e" d="M70 17Q60 35 36 56Q48 67 62 60Q83 68 103 56Q82 36 70 17"/>
+</g>
+<g fill="none" stroke-linecap="round"><path d="M45 52Q53 57 64 54M31 88Q41 94 51 90M21 123Q32 129 41 125M89 126Q103 123 106 118" stroke="#f9f3d8" stroke-width="5"/>
+<path d="M48 65Q50 81 98 77M37 99Q73 120 109 99" stroke="#f4cc78" stroke-width="3"/></g>
+<path fill="#f2b842" stroke="#c08336" stroke-width="2.5" stroke-linejoin="round" d="M70 5 77 18 92 19 81 30 84 45 70 38 56 45 59 30 48 19 63 18Z"/>
+<g fill="#dd5940" stroke="#fff4ce" stroke-width="2"><circle cx="79" cy="58" r="6"/><circle cx="52" cy="85" r="6"/><circle cx="91" cy="99" r="7"/><circle cx="63" cy="121" r="6"/></g>
+<g fill="#ffdf98"><circle cx="80" cy="87" r="4"/><circle cx="37" cy="113" r="4"/><circle cx="106" cy="119" r="4"/><circle cx="63" cy="66" r="3"/></g></svg>
+<svg class="sticker holly" viewBox="0 0 146 96" aria-hidden="true">
+<g id="leaves" stroke-linecap="round" stroke-linejoin="round"><path fill="#326850" d="M68 67Q37 71 35 59Q18 62 16 46Q22 33 5 16Q29 25 36 13Q43 28 51 25Q52 38 68 36Q62 50 68 67Z"/>
+<path fill="#518665" d="M69 66Q70 45 81 38Q88 27 79 19Q98 24 104 12Q110 23 137 8Q125 30 135 39Q122 39 124 54Q110 48 102 63Q96 56 69 66Z"/>
+<path fill="none" stroke="#bbba78" stroke-width="2" d="M22 31 69 68 120 24M31 47 46 51 43 37M99 29 97 44 115 41"/>
+<g fill="#bb4535" stroke="#8e392d" stroke-width="2"><circle cx="57" cy="66" r="14"/><circle cx="81" cy="57" r="13"/><circle cx="80" cy="79" r="12"/></g>
+<path d="M51 62l3 -3M75 54l3 -3M75 76l2 -2" stroke="#ffd09b" stroke-width="4"/></g></svg>
+<svg class="sticker gifts" viewBox="0 0 145 110" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8 42 62)"><rect x="12" y="50" width="63" height="47" rx="4" fill="#48816d"/><path d="M22 62l4 4m15 15 4 4M24 81l4 4M61 67l4 4M57 88l4 4" stroke="#eff2d0" stroke-width="3"/><rect x="7" y="41" width="73" height="15" rx="3" fill="#2e6151"/><path d="M44 41Q10 26 25 21Q31 17 44 41Q50 9 63 24Q69 32 44 41V97" fill="none" stroke="#e8b45b" stroke-width="8"/></g>
+<g transform="rotate(5 102 60)"><rect x="72" y="38" width="60" height="57" rx="3" fill="#bd483a"/><path d="M74 57H130M74 73H130M83 45V94M119 45V94" stroke="#e39369" stroke-width="3"/><rect x="67" y="28" width="70" height="16" rx="3" fill="#d25c47"/><path d="M103 31Q76 24 81 12Q92 -2 103 31Q110 1 123 12Q131 25 103 31V94" fill="none" stroke="#f6d68d" stroke-width="8"/></g></g></svg><header>Happy New Year &nbsp;·&nbsp; 2027</header><div id="words" tabindex="-1"></div><footer><svg viewBox="0 0 80 30" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M0 17Q22 11 40 26C13 7 36 1 40 13C45 1 66 7 40 26Q57 11 80 17"/></svg></footer></article>
 <button id="close">把信收好</button></main>
 <input id="local" type="file" accept="audio/*" hidden><audio id="song" loop playsinline preload="none"></audio>
 <script>
