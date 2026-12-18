@@ -31,7 +31,7 @@ p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-
 #close{display:block;margin:24px auto;color:white;background:#122840e6;padding:10px 25px;border-radius:30px;letter-spacing:.1em}
 @media(max-width:540px){#cover{padding-bottom:15vh}#tools{gap:0 8px;font-size:13px}#paper{width:96%;outline-offset:-6px}#reading{padding-top:calc(74px + env(safe-area-inset-top))}#words{line-height:1.98}#paper header{font-size:13px}#envelope{width:min(77vw,48vh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#movie{position:relative;z-index:3;width:min(94%,520px);margin:calc(80px + env(safe-area-inset-top)) auto 0;padding:8px 10px;background:#142a45;border-radius:12px;text-align:center}#movie:not([hidden])+#reading{padding-top:20px}#movie iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:6px}#movie button{font-size:13px;padding:5px 8px}#movie small{display:block;margin:5px 0 0;color:#e9d5b5;line-height:1.75}#tools{z-index:8}#movie a{font-size:13px}@media(max-width:355px){#tools{gap:1px}#tools button{padding:4px}#actions{margin-top:24px}}
+#tools{z-index:8}#movie a{font-size:13px}@media(max-width:355px){#tools{gap:1px}#tools button{padding:4px}#actions{margin-top:24px}}
 #paper{width:min(94%,764px);padding:55px clamp(30px,6.2vw,80px) 42px;outline-offset:-12px;outline-color:#b78c5659;background:radial-gradient(ellipse at 50% 20%,#fffcf4 10%,#fcf5e7 70%,#f6ead6);box-shadow:0 19px 74px #0d19365c,0 1px 0 3px #c9b8a3}
 #paper header{margin:0 0 2.25em;letter-spacing:.12em;font:italic 17px Georgia,serif;color:#95523d}
 #paper footer{margin:2.1em 0 0}
@@ -92,7 +92,7 @@ p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-
 <button class="quiet" id="silent" disabled>安静读信</button><div id="status" role="status" hidden></div></div></main>
 <div id="tools" hidden><button id="toggle"><span id="icon">▷</span>一百万个可能</button><button id="snow">停雪</button><button id="fold">收信</button><div id="progress"></div>
 <div id="notice" role="status" hidden>暂时无法播放。<button id="retry">重新播放</button><a target="_blank" rel="noopener noreferrer" href="https://music.163.com/song?id=29722582">网易云听歌 ↗</a><button id="choose">选本地音频</button><button id="dismiss" aria-label="关闭提示">×</button></div></div>
-<aside id="movie" hidden><div id="player"></div><small id="hint"></small><button id="switch"></button><button id="pick">选本地音频</button><button id="hide">关闭播放器</button></aside>
+
 <main id="reading" hidden><article id="paper"><svg class="sticker pine" viewBox="0 0 140 163" aria-hidden="true">
 <g stroke="#fffdf4" stroke-linejoin="round" stroke-width="11" fill="#fffdf4"><path d="M70 8 78 21 92 22 86 35 101 57 93 60 117 91 106 96 131 129 89 136 89 152 53 152 53 135 9 129 33 94 24 91 47 59 39 54 58 30 50 20 64 19Z"/></g>
 <path d="M52 127H89L85 151H56Z" fill="#ad6746"/><path d="M57 140H87M58 145H86" stroke="#7d4032" stroke-width="3"/>
@@ -178,12 +178,12 @@ $('snow').textContent=snowing?'停雪':'看雪';$('snow').onclick=()=>{snowing=!
 
 const song=$('song'),cover=$('cover'),reading=$('reading'),tools=$('tools'),notice=$('notice');
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
-async function decode(){
+let audioKey;async function decode(){
 try{
 const raw=bytes(location.hash.slice(1)||''),blob=bytes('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');
 const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 const str=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},key,blob.slice(12)));
-const lines=str.split('\n');
+audioKey=key;prepareSong();const lines=str.split('\n');
 $('title').textContent=lines[0].slice(0,-1)+'亲启';
 for(let line of lines){let p=document.createElement('p');p.textContent=line;$('words').append(p)}
 for(let x of ['envelope','open','silent'])$(x).disabled=false;
@@ -191,33 +191,42 @@ for(let x of ['envelope','open','silent'])$(x).disabled=false;
 $('actions').hidden=true;$('status').hidden=false;cover.append($('status'));$('status').textContent=window.crypto?.subtle?'这封信需要用寄信人发来的完整链接打开。':'请使用系统浏览器打开这封信。';
 }}
 decode();addEventListener('hashchange',()=>location.reload());
-let video='';
-function endMovie(){video='';$('movie').hidden=true;$('player').replaceChildren();$('icon').textContent='▷';$('toggle').setAttribute('aria-label','播放一百万个可能')}
-function showMovie(kind){
-stop();notice.hidden=true;video=kind;let b=kind==='bili',f=document.createElement('iframe');
-f.title='一百万个可能 · Christine Welch';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin';
-f.src=b?'https://player.bilibili.com/player.html?bvid=BV1Zt411f7w2&autoplay=1&muted=0&danmaku=0&loop=1':'https://www.youtube-nocookie.com/embed/hzypdAfwN24?autoplay=1&playsinline=1&loop=1&playlist=hzypdAfwN24&rel=0';
-$('player').replaceChildren(f);$('movie').hidden=false;
-$('switch').textContent=b?'切换至 YouTube 循环版':'切换至哔哩哔哩';
-$('hint').textContent='一百万个可能 · Christine Welch'+(b?'  /  哔哩哔哩':'  /  YouTube')+'　点画面可控制播放';
-$('icon').textContent='♫';$('toggle').setAttribute('aria-label','查看播放器');}
-$('switch').onclick=()=>showMovie(video==='bili'?'yt':'bili');
-$('pick').onclick=()=>$('local').click();$('hide').onclick=endMovie;
-let waiting,playing=false,src='',idx=0,request=0;
-const sources=['https://music.163.com/song/media/outer/url?id=29722582.mp3'];
+let playing=false,src='',request=0,preparing=null;
 song.volume=.42;
-function stop(){playing=false;clearTimeout(waiting);request++;song.pause();$('icon').textContent='▷';$('toggle').setAttribute('aria-label','播放一百万个可能')}
-function fail(n){if(!playing||n!==request)return;clearTimeout(waiting);if(!src&&idx+1<sources.length){idx++;play();return}if(!src){showMovie('bili');return}stop();notice.hidden=false}
-function play(){playing=true;notice.hidden=true;let n=++request;clearTimeout(waiting);let url=src||sources[idx];if(song.getAttribute('src')!==url)song.src=url;
-$('icon').textContent='…';waiting=setTimeout(()=>fail(n),src?12500:4600);
-song.play().then(()=>{if(n!==request)return;clearTimeout(waiting);$('icon').textContent='Ⅱ';$('toggle').setAttribute('aria-label','暂停一百万个可能')}).catch(()=>fail(n))}
-song.addEventListener('pause',()=>{if(playing&&song.readyState>1&&!song.error){stop()}});
-song.addEventListener('error',()=>{if(playing&&song.error&&$('icon').textContent==='Ⅱ')fail(request)});
-$('toggle').onclick=()=>video?scrollTo(0,0):playing?stop():play();
-$('retry').onclick=()=>{if(!src)idx=0;song.removeAttribute('src');play()};
+function prepareSong(){
+ if(src)return Promise.resolve(src);
+ if(preparing)return preparing;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),75000);
+ preparing=fetch('./snow.bin',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
+ .then(a=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(a,0,12)},audioKey,new Uint8Array(a,12)))
+ .then(b=>{if(!src)src=URL.createObjectURL(new Blob([b],{type:'audio/mp4'}));return src})
+ .catch(()=>'').finally(()=>{clearTimeout(timer);preparing=null});
+ return preparing
+}
+function stop(){playing=false;request++;song.pause();$('icon').textContent='▷';$('toggle').setAttribute('aria-label','播放一百万个可能')}
+function fail(n){if(playing&&n===request){stop();notice.hidden=false}}
+async function play(){
+ const n=++request;playing=true;notice.hidden=true;$('icon').textContent='…';$('toggle').setAttribute('aria-label','正在加载，轻点取消');
+ if(!src){
+  const buf=new Uint8Array(8044),view=new DataView(buf.buffer);buf.set(new TextEncoder().encode('RIFF    WAVEfmt '));buf.set(new TextEncoder().encode('data'),36);for(const [o,v] of [[4,8036],[16,16],[24,8000],[28,16000],[40,8000]])view.setUint32(o,v,true);for(const [o,v] of [[20,1],[22,1],[32,2],[34,16]])view.setUint16(o,v,true);if(!song.dataset.silence)song.dataset.silence=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));song.src=song.dataset.silence;
+  song.play().catch(()=>{});
+  await prepareSong();
+  if(n!==request)return;
+  if(!src){fail(n);return}
+ }
+ try{
+  if(song.getAttribute('src')!==src)song.src=src;
+  await song.play();if(n!==request)return;
+  $('icon').textContent='Ⅱ';$('toggle').setAttribute('aria-label','暂停一百万个可能')
+ }catch{fail(n)}
+}
+song.addEventListener('pause',()=>{if(playing&&song.paused&&$('icon').textContent==='Ⅱ'&&!song.error)stop()});
+song.addEventListener('error',()=>{if(playing&&song.error&&song.getAttribute('src')===src)fail(request)});
+$('toggle').onclick=()=>playing?stop():play();
+$('retry').onclick=()=>{song.removeAttribute('src');play()};
 $('dismiss').onclick=()=>notice.hidden=true;
 $('choose').onclick=()=>$('local').click();
-$('local').onchange=()=>{let f=$('local').files[0];if(!f)return;endMovie();stop();if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(f);play()};
+$('local').onchange=()=>{let f=$('local').files[0];if(!f)return;stop();if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(f);play()};
 function progress(){$('progress').style.width=Math.max(0,Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+'%'}
 addEventListener('scroll',progress,{passive:true});
 function openLetter(withSong){
@@ -225,5 +234,5 @@ if(cover.classList.contains('depart'))return;
 cover.classList.add('depart');if(withSong)play();
 setTimeout(()=>{cover.hidden=true;reading.hidden=tools.hidden=false;scrollTo(0,0);$('words').focus({preventScroll:true});progress()},reduce?0:625)}
 $('envelope').onclick=$('open').onclick=()=>openLetter(true);$('silent').onclick=()=>openLetter(false);
-$('fold').onclick=$('close').onclick=()=>{endMovie();stop();notice.hidden=true;tools.hidden=reading.hidden=true;cover.hidden=false;cover.classList.remove('depart');scrollTo(0,0);$('open').focus({preventScroll:true})}
+$('fold').onclick=$('close').onclick=()=>{stop();notice.hidden=true;tools.hidden=reading.hidden=true;cover.hidden=false;cover.classList.remove('depart');scrollTo(0,0);$('open').focus({preventScroll:true})}
 </script></body></html>
