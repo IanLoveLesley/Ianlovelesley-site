@@ -20,9 +20,9 @@ h1{font-family:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;font-weight:400;font-s
 #reading{position:relative;z-index:2;padding:88px 0 100px;animation:rise .85s both}
 @keyframes rise{from{transform:translateY(25px);opacity:0}to{transform:none;opacity:1}}
 #tools{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 20px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:#11233fe8;backdrop-filter:blur(12px);font-size:14px;letter-spacing:.08em}
-#tools button{display:flex;align-items:center;gap:8px}#tools svg{width:19px}#progress{position:absolute;bottom:0;left:0;width:0;height:2px;background:#ffdcaa}
+#icon{font-variant-numeric:tabular-nums}#tools button{display:flex;align-items:center;gap:8px}#tools svg{width:19px}#progress{position:absolute;bottom:0;left:0;width:0;height:2px;background:#ffdcaa}
 #notice{margin:0;text-align:center;position:absolute;top:100%;width:min(94%,620px);background:#1e324e;color:#fff4e4;padding:10px 12px;font-size:14px;line-height:1.9;border-radius:0 0 12px 12px}
-#notice a,#notice button{display:inline;text-decoration:underline;text-underline-offset:3px;min-height:0;padding:3px 6px}
+#notice a,#notice button{display:inline!important;text-decoration:underline;text-underline-offset:3px;min-height:0;padding:3px 6px}
 #paper{position:relative;margin:auto;width:min(94%,780px);padding:clamp(31px,7vw,82px) clamp(24px,7vw,84px) 46px;color:#403432;background:radial-gradient(ellipse at 46% 29%,#fffdf6,#faf1e1 89%,#f3e5cf);border-radius:3px;box-shadow:0 15px 80px #0e193565;outline:1px solid #b28c5844;outline-offset:-10px}
 #paper header,#paper footer{display:flex;gap:16px;align-items:center;justify-content:center;color:#985a42;font:italic 15px Georgia,serif;letter-spacing:.14em;margin-bottom:2em}#paper header:before,#paper header:after,#paper footer:before,#paper footer:after{content:"";height:1px;background:#ba936e66;flex:1}
 #paper footer{margin:2em 0 0}#paper footer svg{width:54px}
@@ -91,7 +91,7 @@ p{margin:0 0 1.12em}#words p:first-child{font-size:1.37em;margin:0 0 .14em;font-
 <div id="actions"><button class="open" id="open" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="15" rx="3.5" ry="3"/></svg>听着歌拆信</button>
 <button class="quiet" id="silent" disabled>安静读信</button><div id="status" role="status" hidden></div></div></main>
 <div id="tools" hidden><button id="toggle"><span id="icon">▷</span>一百万个可能</button><button id="snow">停雪</button><button id="fold">收信</button><div id="progress"></div>
-<div id="notice" role="status" hidden>暂时无法播放。<button id="retry">重新播放</button><a target="_blank" rel="noopener noreferrer" href="https://music.163.com/song?id=29722582">网易云听歌 ↗</a><button id="choose">选本地音频</button><button id="dismiss" aria-label="关闭提示">×</button></div></div>
+<div id="notice" role="status" hidden><span id="problem">暂时无法播放。</span><button id="retry">点此播放</button><a target="_blank" rel="noopener noreferrer" href="https://music.163.com/song?id=29722582">网易云听歌 ↗</a><button id="choose">选本地音频</button><button id="dismiss" aria-label="关闭提示">×</button></div></div>
 
 <main id="reading" hidden><article id="paper"><svg class="sticker pine" viewBox="0 0 140 163" aria-hidden="true">
 <g stroke="#fffdf4" stroke-linejoin="round" stroke-width="11" fill="#fffdf4"><path d="M70 8 78 21 92 22 86 35 101 57 93 60 117 91 106 96 131 129 89 136 89 152 53 152 53 135 9 129 33 94 24 91 47 59 39 54 58 30 50 20 64 19Z"/></g>
@@ -191,39 +191,90 @@ for(let x of ['envelope','open','silent'])$(x).disabled=false;
 $('actions').hidden=true;$('status').hidden=false;cover.append($('status'));$('status').textContent=window.crypto?.subtle?'这封信需要用寄信人发来的完整链接打开。':'请使用系统浏览器打开这封信。';
 }}
 decode();addEventListener('hashchange',()=>location.reload());
-let playing=false,src='',request=0,preparing=null;
+let playing=false,src='',request=0,preparing=null,startTimer,stage='加载中';
 song.volume=.42;
+const backup='https://raw.githubusercontent.com/IanLoveLesley/Ianlovelesley-site/7f8f127cdafdf17dfa39031efc373910f52abd8c/winter-post/snow.bin';
+function label(icon,text){
+ $('icon').textContent=icon;$('toggle').setAttribute('aria-label',text)
+}
+function loading(text){
+ stage=text;
+ if(playing&&!src)label(text,text+'，轻点取消')
+}
+async function download(url,second){
+ const controller=new AbortController();
+ let timer;
+ const tick=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),second?11000:7000)};
+ const limit=setTimeout(()=>controller.abort(),60000);
+ tick();
+ try{
+  const r=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const size=4492567;
+  let data;
+  if(r.body&&r.body.getReader){
+   const reader=r.body.getReader();data=new Uint8Array(size);
+   let pos=0,shown=-1;
+   for(;;){
+    const {value,done}=await reader.read();
+    if(done)break;
+    if(!value.length)continue;
+    tick();data.set(value,pos);pos+=value.length;
+    const percent=Math.min(99,Math.floor(100*pos/size));
+    if(shown!==percent){shown=percent;loading(percent+'%')}
+   }
+   if(pos!==size)throw Error('Incomplete');
+  }else data=new Uint8Array(await r.arrayBuffer());
+  if(data.length!==size)throw Error('Incomplete');
+  loading('准备中');
+  return await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},audioKey,data.subarray(12))
+ }finally{clearTimeout(timer);clearTimeout(limit);controller.abort()}
+}
 function prepareSong(){
  if(src)return Promise.resolve(src);
  if(preparing)return preparing;
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),75000);
- preparing=fetch('./snow.bin',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
- .then(a=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(a,0,12)},audioKey,new Uint8Array(a,12)))
- .then(b=>{if(!src)src=URL.createObjectURL(new Blob([b],{type:'audio/mp4'}));return src})
- .catch(()=>'').finally(()=>{clearTimeout(timer);preparing=null});
+ loading('加载中');
+ preparing=(async()=>{
+  for(const url of ['./snow.bin',backup]){
+   if(src)return src;
+   if(url===backup)loading('重试中');
+   try{
+    const audio=await download(url,url===backup);
+    if(!src)src=URL.createObjectURL(new Blob([audio],{type:'audio/mp4'}));
+    return src
+   }catch{}
+  }
+  return src
+ })().finally(()=>{preparing=null});
  return preparing
 }
-function stop(){playing=false;request++;song.pause();$('icon').textContent='▷';$('toggle').setAttribute('aria-label','播放一百万个可能')}
-function fail(n){if(playing&&n===request){stop();notice.hidden=false}}
+function stop(){
+ playing=false;request++;clearTimeout(startTimer);song.pause();label('▷','播放一百万个可能')
+}
+function fail(n,message){
+ if(!playing||n!==request)return;
+ stop();$('problem').textContent=message;notice.hidden=false
+}
 async function play(){
- const n=++request;playing=true;notice.hidden=true;$('icon').textContent='…';$('toggle').setAttribute('aria-label','正在加载，轻点取消');
+ const n=++request;playing=true;notice.hidden=true;
  if(!src){
-  const buf=new Uint8Array(8044),view=new DataView(buf.buffer);buf.set(new TextEncoder().encode('RIFF    WAVEfmt '));buf.set(new TextEncoder().encode('data'),36);for(const [o,v] of [[4,8036],[16,16],[24,8000],[28,16000],[40,8000]])view.setUint32(o,v,true);for(const [o,v] of [[20,1],[22,1],[32,2],[34,16]])view.setUint16(o,v,true);if(!song.dataset.silence)song.dataset.silence=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));song.src=song.dataset.silence;
-  song.play().catch(()=>{});
+  label(stage,stage+'，轻点取消');
   await prepareSong();
   if(n!==request)return;
-  if(!src){fail(n);return}
+  if(!src){fail(n,'音乐没能下载完成。');return}
  }
+ label('准备中','正在准备音乐，轻点取消');
+ startTimer=setTimeout(()=>fail(n,'音乐已加载，请点一下播放。'),8000);
  try{
   if(song.getAttribute('src')!==src)song.src=src;
   await song.play();if(n!==request)return;
-  $('icon').textContent='Ⅱ';$('toggle').setAttribute('aria-label','暂停一百万个可能')
- }catch{fail(n)}
+  clearTimeout(startTimer);label('Ⅱ','暂停一百万个可能')
+ }catch(e){fail(n,e.name==='NotAllowedError'?'请点一下播放音乐。':'音乐未能启动。')}
 }
 song.addEventListener('pause',()=>{if(playing&&song.paused&&$('icon').textContent==='Ⅱ'&&!song.error)stop()});
-song.addEventListener('error',()=>{if(playing&&song.error&&song.getAttribute('src')===src)fail(request)});
+song.addEventListener('error',()=>{if(playing&&song.error&&song.getAttribute('src')===src)fail(request,'浏览器无法播放这段音频。')});
 $('toggle').onclick=()=>playing?stop():play();
-$('retry').onclick=()=>{song.removeAttribute('src');play()};
+$('retry').onclick=()=>{if(song.error)song.load();play()};
 $('dismiss').onclick=()=>notice.hidden=true;
 $('choose').onclick=()=>$('local').click();
 $('local').onchange=()=>{let f=$('local').files[0];if(!f)return;stop();if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(f);play()};
