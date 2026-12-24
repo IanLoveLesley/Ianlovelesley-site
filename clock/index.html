@@ -193,23 +193,91 @@ nav button{height:36px;font-size:14px}
 }
 @media(max-height:380px){#stage.pom{width:99dvh;top:44%}#pomInfo{padding:4px 12px}}
 @media(max-height:560px) and (orientation:portrait){#activity{display:none}}
+.tools #together{width:auto;border-radius:34px;padding:0 17px;font-size:15px}
+#lobby,#manage,#confirmPair{max-width:415px}
+#lobby p,#manage p,#why{line-height:1.7;color:#e7eff4}
+#lobby small,#manage small{line-height:1.65}
+#lobbyError,#copyHint{color:#ffd699!important;font-size:14px}
+#lobbyError:empty,#copyHint:empty{display:none}
+#inviteLabel{font-size:14px;color:#bed4e7}
+#invite{display:block;width:100%;padding:11px;margin:6px 0;background:#091624;border:1px solid #ffffff30;border-radius:10px;user-select:text;font-size:16px}
+#returnRoom,#quitRoom{width:100%;padding:12px;margin-top:10px;border-radius:12px;color:#ffd4ab}
+.twins,#seats,#pairPeople{display:flex;justify-content:center;align-items:center;gap:16px}
+.twins{margin:16px auto 24px;font-size:32px;color:#ffda9c}
+.buddy{display:inline-block;border-radius:55% 55% 40% 40%;background:#93d6ff;width:1.42em;height:1.23em;color:#123453;box-shadow:inset 0 -0.12em 0 #243e4519;position:relative;flex:none}
+.buddy.red{background:#ffa39a;color:#6c2d27}
+.buddy:before{content:'';position:absolute;left:30%;top:43%;background:currentColor;width:.106em;height:.17em;border-radius:60%;box-shadow:.46em 0 0 currentColor}
+.buddy:after{content:'';position:absolute;left:40%;top:55%;width:.2em;height:.12em;border:solid currentColor;border-width:0 .065em .065em;border-radius:0 0 1em 1em}
+#seats{justify-content:space-around;gap:8px}
+#seats span,#pairPeople span{display:flex;align-items:center;gap:7px}
+#pairPeople{font-size:15px;line-height:1.3}
+#peopleBtn{display:flex;flex-direction:column;gap:9px;color:white;text-shadow:0 1px 4px #000;max-width:98vw}
+#peopleBtn:hover{background:transparent}
+#pairPeople,#roomSummary{border-radius:24px;background:#0a1c30b8;backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px #ffffff24;padding:10px 18px;font-weight:500}
+#pairPeople .away,#seats .away{opacity:.68}
+#pairPeople .linker{color:#fbd395}
+#roomSummary{font-size:14px;letter-spacing:.04em;padding:6px 15px}
+#stage.duo #status{bottom:calc(100% + 3.4dvh)}
+#app.paired nav,#app.paired #together{display:none}
+#app:not(.paired) #social{display:none}
+#social{position:absolute;display:flex;gap:5px;padding:6px;bottom:max(4.4dvh,env(safe-area-inset-bottom),12px);left:50%;transform:translateX(-50%);transition:opacity .3s}
+#social button{border-radius:40px;padding:11px 17px;font-size:15px}
+#social button:first-child{color:#ffe2aa}
+#social button:disabled,#detail .actions button:disabled,#lobby button:disabled{opacity:.65;cursor:default}
+.idle #social{opacity:0;pointer-events:none}
+#pairInfo{width:auto;padding:0 16px;border-radius:24px;font-size:15px}
+#app.paired #toast{top:13%;pointer-events:none;color:#ffe4bb}
+#app.paired:not(.ready) #social .nudge{display:none}
+#app.paired.ready #social #inviteNow{display:none}
+#app.paired #run{max-width:63vw}
+#app.paired #stage.resting #roomSummary{color:#b6f6de}
+@media(max-width:700px){#logo{font-size:17px;gap:5px}#logo svg{width:27px}.tools{gap:6px}.tools #together,#pairInfo{font-size:14px;padding:0 12px}.tools #background{font-size:0;gap:0;padding:0;width:40px}#social button{font-size:14px;padding:10px 13px}#pairPeople{font-size:14px;gap:10px}#pairPeople span{gap:5px}#stage.duo #status{bottom:calc(100% + 24px)}}
+@media(max-width:410px){#together svg,#pairInfo svg{display:none}#pairInfo,.tools #together{padding:0 11px}#social{gap:1px}#pairPeople{padding:10px 13px}#social button{padding:10px 9px}}
+@media(max-height:660px) and (orientation:landscape){
+ #stage.duo{width:min(103dvh,75vw);top:47%}
+ #stage.duo #status{bottom:calc(100% + 2.4dvh)}
+ #peopleBtn{gap:4px}#pairPeople,#roomSummary{font-size:13px;padding:5px 12px}
+ #social{bottom:2dvh;padding:3px}#social button{padding:7px 14px;font-size:14px}
+ .paired .tools #background{font-size:0;gap:0;padding:0;width:38px}
+ #app.paired #toast{top:auto;bottom:16%;padding:8px 12px}
+}
+@media(max-height:425px) and (orientation:landscape){
+ #stage.duo{width:min(90dvh,70vw);top:48%}
+ #pairPeople{gap:8px}#pairInfo svg{display:none}
+ .paired header{top:8px;right:10px;left:12px}
+ .paired .tools{gap:5px}
+ .paired #pairInfo{padding:0 10px;font-size:14px}
+ #app.paired #toast{bottom:2%}
+}
+@media(max-height:380px) and (orientation:landscape){#stage.duo{width:82dvh}#stage.duo #detail{top:calc(100% + 12px)}}
+@media(max-width:670px) and (orientation:landscape){.paired .tools #background,.paired .tools #settings{display:none}}
+#sharedRest{max-width:min(92vw,560px);height:auto;white-space:normal}
+#sharedRest:not([hidden]){color:#fff6e2;font-size:15px;padding:8px 16px;display:flex;gap:8px;align-items:center;border-radius:24px;position:absolute;left:50%;width:max-content;top:calc(100% + 14px);transform:translateX(-50%)}
+#sharedRest svg{color:#ffdf92;width:18px;height:18px}
+#peopleBtn #roomSummary{font-variant-numeric:tabular-nums}
+#peopleBtn .linker{color:#ffe3a7}
+#pairTimes label{flex:1}
+@media(max-width:360px){#app #logo{font-size:0;gap:0}#social svg{width:16px}}
+@media(max-height:700px) and (orientation:landscape){#sharedRest:not([hidden]){display:none}#app.paired #roomSummary{max-width:92vw;white-space:normal}}
+@media(max-width:700px) and (max-height:460px){.paired #logo{font-size:0;gap:0}}
 </style>
 <body>
 <div id="app">
 <div id="wall"></div><div id="veil"></div>
 <header>
 <a id="logo" href="/works.html" aria-label="暮刻，返回作品页" title="返回作品页" style="text-decoration:none;color:inherit"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff9ed" d="M1 15V9Q1 4 6 4H30Q35 4 35 9V15Q35 17 33 17H3Q1 17 1 15M1 21Q1 19 3 19H33Q35 19 35 21V27Q35 32 30 32H6Q1 32 1 27Z"/><path fill="#1a2c3d" d="M11 17a7 7 0 0 1 14 0ZM11 19a7 7 0 0 0 14 0Z"/><path fill="#ffbf79" d="M13 17a5 5 0 0 1 10 0Z"/></svg>暮刻</a>
-<div class="tools"><button id="background" data-icon="picture">背景</button><button id="settings" data-icon="settings" title="显示设置" aria-label="显示设置"></button><button id="full" data-icon="full" title="全屏 (F)" aria-label="全屏"></button></div>
+<div class="tools"><button id="together" data-icon="duo">一起自习</button><button id="pairInfo" hidden data-icon="duo">自习室</button><button id="background" data-icon="picture">背景</button><button id="settings" data-icon="settings" title="显示设置" aria-label="显示设置"></button><button id="full" data-icon="full" title="全屏 (F)" aria-label="全屏"></button></div>
 </header>
 <main id="stage">
-<div id="status" hidden><button class="glass" id="pomInfo" title="番茄钟设置" hidden><b id="phase"></b><span id="groupStars" class="stars"></span><span id="today"></span></button><span id="message" role="status"></span></div>
+<div id="status" hidden><button id="peopleBtn" hidden aria-label="查看自习室和邀请链接"><span id="pairPeople"></span><span id="roomSummary"></span></button><button class="glass" id="pomInfo" title="番茄钟设置" hidden><b id="phase"></b><span id="groupStars" class="stars"></span><span id="today"></span></button><span id="message" role="status"></span></div>
 <div id="clock" role="timer" aria-live="off">
 <div class="panel"></div><div class="colon"></div><div class="panel"></div><div class="colon seconds"></div><div class="panel seconds"></div>
 <span id="ampm"></span></div>
-<div id="track" hidden><div id="progress"></div></div><div id="detail"><span class="glass" id="activity" hidden></span><div id="date"><span id="day"></span><i></i><span id="week"></span></div>
+<div id="track" hidden><div id="progress"></div></div><div id="detail"><div class="glass" id="sharedRest" hidden><i data-icon="gift"></i><span></span></div><span class="glass" id="activity" hidden></span><div id="date"><span id="day"></span><i></i><span id="week"></span></div>
 <div class="actions" hidden><button id="reset" data-icon="reset" title="重置" aria-label="重置"></button><button id="run">开始</button><button id="edit" data-icon="edit" aria-label="设置时长" title="设置时长"></button></div></div>
 </main>
 <nav class="glass" aria-label="模式"><button data-mode="clock" data-icon="clock" aria-pressed="true">时钟</button><button id="pomTab" data-mode="pom" data-icon="tomato" aria-pressed="false">番茄钟</button><button data-mode="timer" data-icon="timer" aria-pressed="false">倒计时</button><button data-mode="watch" data-icon="watch" aria-pressed="false">秒表</button></nav>
+<div id="social" class="glass"><button id="inviteNow">复制邀请链接</button><button class="nudge" data-icon="heart" data-ping="pat">摸摸头</button><button class="nudge" data-icon="spark" data-ping="cheer">加油</button><button class="nudge" data-icon="tea" data-ping="tea">喝口水</button></div>
 <div class="glass" id="toast" role="status" hidden></div>
 </div>
 <dialog id="display"><h2>显示设置<button class="close" data-icon="close" aria-label="关闭"></button></h2>
@@ -257,10 +325,45 @@ nav button{height:36px;font-size:14px}
 <button id="nextGift" data-icon="reset">换一个</button></div>
 <button id="claim" class="solid"></button><button id="later">稍后再休息</button>
 </dialog>
+<dialog id="lobby" aria-labelledby="lobbyTitle">
+<h2 id="lobbyTitle">一起自习<button class="close" data-icon="close" aria-label="关闭"></button></h2>
+<div class="twins" aria-hidden="true"><b class="buddy"></b><span>✧</span><b class="buddy red"></b></div>
+<p id="intro">把邀请链接发给对方，两个人到齐就能开始。</p>
+<form id="pairForm">
+<div class="fields" id="pairTimes">
+<label><input type="number" min="1" max="99" required name="focus" value="25">专注</label>
+<label><input type="number" min="1" max="99" required name="short" value="5">短休</label>
+<label><input type="number" min="1" max="99" required name="long" value="15">长休</label>
+</div>
+<small id="rule">时长单位为分钟，每 4 轮解锁一次长休息。</small>
+<small>两席共享计时，双方都能暂停。链接有效期 12 小时，请只发给同伴。背景照片仅保留在本机。</small>
+<p id="lobbyError" role="alert"></p>
+<button class="solid" id="enter">创建自习室</button>
+</form>
+<button id="returnRoom" hidden>回到上次的自习室</button>
+</dialog>
+<dialog id="manage" aria-labelledby="duoHeading">
+<h2 id="duoHeading">双人自习室<button class="close" data-icon="close" aria-label="关闭"></button></h2>
+<div id="seats"></div>
+<p id="format"></p><p id="roomBonus" hidden></p>
+<label id="inviteLabel">邀请链接<input id="invite" type="text" readonly aria-label="邀请链接"></label>
+<button class="solid" id="copyInvite">复制邀请链接</button>
+<small id="copyHint" role="status"></small>
+<small id="expiry"></small>
+<button id="quitRoom">离开自习室</button>
+</dialog>
+<dialog id="confirmPair" aria-labelledby="pairQuestion">
+<h2 id="pairQuestion"><span></span><button class="close" data-icon="close" aria-label="关闭"></button></h2>
+<p id="why"></p><button class="solid" id="confirmAct">确定</button>
+</dialog>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icons={
+duo:'<circle cx="9" cy="8" r="4"/><path d="M2 20v-2a5 5 0 0 1 5-4h4a5 5 0 0 1 5 4v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 6"/>',
+heart:'<path d="M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z"/>',
+spark:'<path d="m10 4 2.6 6.4L19 13l-6.4 2.6L10 22l-2.6-6.4L1 13l6.4-2.6ZM19 2v6m-3-3h6"/>',
+tea:'<path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Zm14 1h2a3 3 0 0 1 0 6h-2M7 3v2m5-2v2"/>',
 tomato:'<path d="M12 7C6 4 2 8 2 13c0 5 4 9 10 9s10-4 10-9c0-5-4-9-10-6ZM12 7q1-4-2-5M6 4q3 0 6 3 3-3 6-3M9 10l3-3 3 3"/>',
 gift:'<rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13m0-13c-1-7-8-7-7-3 0 3 4 3 7 3s7 0 7-3c1-4-6-4-7 3Z"/>',
 skip:'<path d="m5 5 10 7-10 7zM19 5v14"/>',
@@ -474,6 +577,7 @@ function draw(animate=true){
  }
  if(w.start!==null&&elapsed(w,now)>=359999000){w.start=null;w.elapsed=359999000;buttons();say('秒表已达 99 小时 59 分 59 秒')}
  const pomParts=pomTick(now);
+ if(mode==='duo'){drawPair(animate);return}
  if(mode==='pom'){pomParts.forEach((v,i)=>board(panels[i],v,animate));return}
  let parts;
  if(mode==='clock'){
@@ -489,6 +593,7 @@ function draw(animate=true){
  panels.forEach((p,i)=>board(p,parts[i],animate&&(i!==2||mode!=='clock'||prefs.seconds)));
 }
 function buttons(){
+ if(mode==='duo'){pairButtons();return}
  const isClock=mode==='clock',timer=mode==='timer',s=states[mode],run=s&&s.start!==null;
  $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  const isPom=mode==='pom';
@@ -514,6 +619,7 @@ function switchMode(m){
  document.title='暮刻 · 翻页时钟';mode=m;buttons();draw(false);wakeUI();if(m==='pom'&&pom.ready&&!$('dialog[open]'))showGift()}
 $$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
 function reset(){
+ if(mode==='duo'){pairConfirm('reset');return}
  if(mode==='pom'){pomReset();return}
  if(mode==='clock')return;
  states[mode]={elapsed:0,start:null};
@@ -521,6 +627,7 @@ function reset(){
  buttons();draw(false);wakeUI();
 }
 function toggle(){
+ if(mode==='duo'){if(!$('#run').disabled)talk(duo.state.until?'pause':'start');return}
  if(mode==='pom'){
   const prev=pom.phase;
   draw(false);if(pom.phase===prev)pomToggle();return
@@ -533,11 +640,11 @@ function toggle(){
  buttons();draw(false);wakeUI();
 }
 $('#reset').onclick=reset;$('#run').onclick=toggle;
-const fields=$$('.fields input');
+const fields=$$('#setTime .fields input');
 function fill(n){const a=split(n);fields.forEach((f,i)=>f.value=a[i]);$('#validation').textContent=''}
 fields.forEach(f=>{f.onfocus=()=>f.select();f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,2)});
 $('#pomInfo').onclick=()=>{if(pom.start===null&&!pom.ready&&pom.phase==='focus')pomEdit();else if(pom.ready)showGift();else say(pom.phase==='focus'?'暂停计时后可以调整番茄钟设置':'休息结束后可以调整番茄钟设置')};
-$('#edit').onclick=()=>{if(mode==='pom'){pomEdit();return}fill(prefs.total);$('#setTime').showModal()};
+$('#edit').onclick=()=>{if(mode==='duo'){pairConfirm('skip');return}if(mode==='pom'){pomEdit();return}fill(prefs.total);$('#setTime').showModal()};
 $$('[data-min]').forEach(b=>b.onclick=()=>fill(+b.dataset.min*60));
 $('form').onsubmit=e=>{
  e.preventDefault();
@@ -618,7 +725,7 @@ $$('input[type=checkbox],input[type=range]').forEach(el=>{
 $('#settings').onclick=()=>$('#display').showModal();$('#background').onclick=()=>$('#photos').showModal();
 $$('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
- d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+ d.onclick=e=>{if(d.id==='lobby'&&entering)return;if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
  d.onclose=()=>{wakeUI();document.activeElement.blur()}
 });
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -635,7 +742,7 @@ let hideTimer;
 function wakeUI(){
  clearTimeout(hideTimer);document.body.classList.remove('idle');
  if(prefs.hide&&isFull())hideTimer=setTimeout(()=>{
-  if(!$('dialog[open]')&&(mode==='clock'||(mode==='pom'?pom:states[mode]).start!==null))document.body.classList.add('idle')
+  if(!$('dialog[open]')&&(mode==='clock'||(mode==='duo'?!!duo.state.until:(mode==='pom'?pom:states[mode]).start!==null)))document.body.classList.add('idle')
  },3800)
 }
 ['pointerdown','pointermove','keydown','focusin'].forEach(k=>document.addEventListener(k,wakeUI,{passive:true}));
@@ -647,6 +754,245 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{if(e.detail&&e.target.closest('button'))e.target.closest('button').blur()});
 document.onvisibilitychange=()=>{if(!document.hidden){draw(false);stay();wakeUI()}};
 if(pom.start!==null||pom.ready||pom.elapsed||pom.phase!=='focus'||location.hash==='#pomodoro')mode='pom';
-style();if(pom.ready&&!$('dialog[open]'))showGift();stay();setInterval(()=>draw(),100);
+// Room credentials stay in the browser. Only the invitation identifier is shared.
+const service='https://muke-study-pair-7r2.grassylens1.chatgpt.site/v1/room';
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),n=>n.toString(16).padStart(2,'0')).join('');
+const validId=x=>/^[0-9a-f]{40}$/.test(x||'');
+const lget=k=>{try{return localStorage.getItem('muke-'+k)}catch{return null}};
+function lset(k,v){try{if(v)localStorage.setItem('muke-'+k,v);else localStorage.removeItem('muke-'+k)}catch{}}
+const errorText={expired:'房间已过期或已关闭，请创建新房间。',full:'两个座位都有人了，请让同伴退出或新建房间。',unauthorized:'座位已释放，请重新打开邀请链接。',slow:'稍等几秒再送出鼓励吧。',waiting:'等同伴上线，再一起开始。',invalid:'请检查邀请链接和时长。',changed:'同伴已调整计时，正在同步。',busy:'正在同步，请稍后再试。',service:'暂时连不上自习室，请检查网络后重试。'};
+const names=['蓝蓝','红红'],notices={pat:'轻轻摸了摸你的头',cheer:'给你加油啦！',tea:'提醒你喝口水'};
+const pairForm=$('#pairForm'),lobby=$('#lobby');
+let duo=null,pending=null,pollId,previousMode='clock',entering=false;
+const seatId=(id,host)=>'study-'+(host?'owner-':'visitor-')+id;
+function currentSlot(id,host){
+ try{const s=JSON.parse(lget(seatId(id,host)));if(s&&validId(s.key)&&s.expires>Date.now())return s.key}catch{}
+ return null
+}
+function remember(d){
+ lset(seatId(d.id,d.host),JSON.stringify({key:d.key,expires:Date.now()+Math.max(0,d.state.expires-d.state.now)}));
+ lset('recent-pair',JSON.stringify({id:d.id,host:d.host}));
+}
+function recent(){
+ try{const s=JSON.parse(lget('recent-pair'));if(s&&validId(s.id)&&currentSlot(s.id,s.host))return s}catch{}
+}
+function setFragment(f){
+ try{history.replaceState(null,'',location.pathname+location.search+(f?'#'+f:''))}catch{}
+}
+function showLobby(id=null,host=false,restore=false){
+ if(duo||entering)return;
+ if($('#breakCard').open)$('#breakCard').close();
+ const joining=!!id;
+ pending={id:id||randomId(),host:joining?host:true,joining};
+ const saved=currentSlot(pending.id,pending.host);
+ pending.key=saved||randomId();
+ $('#intro').textContent=joining?(saved?'回到你们的自习室，接着上次的进度。':'有人邀请你一起自习。加入后，你们会看到同一只翻页钟。'):'把邀请链接发给对方，两个人到齐就能开始。';
+ $('#enter').textContent=joining?(saved?'回到自习室':'加入自习室'):'创建自习室';
+ $('#pairTimes').hidden=$('#rule').hidden=joining;
+ $('#returnRoom').hidden=joining||!recent();
+ pairForm.elements.focus.value=pom.focus;pairForm.elements.short.value=pom.brief;pairForm.elements.long.value=pom.long;
+ $('#lobbyError').textContent='';
+ if(!lobby.open)lobby.showModal();
+ if(restore&&saved)enterPair();
+}
+async function postPair(target,op,extra={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ const before=Date.now();
+ try{
+  const response=await fetch(service,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,body:JSON.stringify({op,id:target.id,key:target.key,...extra})});
+  if(!response.ok)throw Error('service');
+  const res=await response.json();
+  if(res.error)throw Error(res.error);
+  if(!Number.isFinite(res.now))throw Error('service');
+  const after=Date.now(),latency=after-before,delta=res.now-after+Math.min(latency/2,500);
+  if(!target.best||latency<target.best||Math.abs(target.offset-delta)>1500){
+   target.best=latency;target.offset=delta
+  }
+  return res
+ }finally{clearTimeout(timer)}
+}
+async function enterPair(){
+ if(entering||duo||!pending)return;
+ const d=pending;
+ entering=true;$('#enter').disabled=true;$('#returnRoom').disabled=true;$('#lobbyError').textContent='正在连接…';
+ const times={};for(const k of ['focus','short','long'])times[k]=Number(pairForm.elements[k].value);
+ try{
+  const state=await postPair(d,d.joining?'join':'create',times);
+  d.state=state;d.host=state.seat===0;d.lastPing=state.event?.at||0;
+  previousMode=mode;duo=d;remember(d);lobby.close();
+  setFragment((d.host?'host=':'room=')+d.id);
+  $('#app').classList.add('paired');$('#pairInfo').hidden=false;
+  $('#peopleBtn').hidden=false;
+  switchMode('duo');
+  if(!d.joining)manageRoom();
+  schedulePair()
+ }catch(e){
+  $('#lobbyError').textContent=errorText[e.message]||errorText.service;
+  if(['expired','unauthorized'].includes(e.message)){
+   lset(seatId(d.id,d.host),null);setFragment('study');pending=null;
+   $('#enter').textContent='新建房间'
+  }
+ }finally{entering=false;$('#enter').disabled=false;$('#returnRoom').disabled=false}
+}
+pairForm.onsubmit=e=>{e.preventDefault();if(!pending)showLobby();else enterPair()};
+lobby.addEventListener('cancel',e=>{if(entering)e.preventDefault()});
+lobby.addEventListener('close',()=>{if(!duo)setFragment('')});
+$('#returnRoom').onclick=()=>{const s=recent();if(s)showLobby(s.id,s.host,true)};
+$('#together').onclick=()=>showLobby();
+function peerPresent(d){return !!d.state.other&&Date.now()+d.offset-d.state.other<=35000}
+function pairLabel(s){return s.phase==='focus'?'专注':s.phase==='short'?'短休息':'长休息'}
+function durationPair(s){return s[s.phase]*60000}
+function seats(d){
+ const s=d.state;
+ return [0,1].map(i=>{
+  const me=s.seat===i,active=me||peerPresent(d);
+  return '<span class="'+(active?'':'away')+'"><i class="buddy '+(i?'red':'')+'"></i>'+names[i]+(me?' · 我':d.lost?' · 重连中':active?' · 在线':s.other?' · 暂离':' · 等待中')+'</span>'
+ }).join('<b class="linker">♡</b>')
+}
+const pairRests={
+ short:['各自伸个懒腰，一起喝口水','互相分享一件今天的小事','一起靠在椅背上，闭眼歇一会儿','各自拍一张窗外的风景发给对方','轮流给对方挑一首歌','互相夸一句刚才做得好的事'],
+ long:['打个语音电话，聊聊学习之外的事','各自下楼走一圈，回来交换沿途见闻','一起吃点喜欢的东西，聊聊下次见面的计划','各自找一张喜欢的老照片，讲讲那天的故事']
+};
+function sharedReward(d){
+ const s=d.state,list=pairRests[s.phase];
+ if(!list)return '';
+ const seed=parseInt(d.id.slice(0,6),16);
+ const ix=s.phase==='long'?s.rounds/4:s.rounds-Math.floor(s.rounds/4);
+ return list[(seed+ix)%list.length]
+}
+function pairButtons(){
+ const d=duo;if(!d)return;
+ const s=d.state,focus=s.phase==='focus',running=!!s.until,paused=!running&&s.left<durationPair(s);
+ const online=peerPresent(d),waiting=focus&&!running&&!paused&&!online;
+ const stage=$('#stage');
+ stage.classList.add('pom','duo');stage.classList.toggle('resting',!focus);
+ $('#app').classList.toggle('ready',online);
+ $('#date').hidden=$('#ampm').hidden=$('#pomInfo').hidden=$('#message').hidden=$('#activity').hidden=true;
+ $('#status').hidden=$('#track').hidden=$('.actions').hidden=false;
+ $('.actions').classList.toggle('fixed',!running);
+ $('#clock').classList.add('short');
+ $('#pairPeople').innerHTML=$('#seats').innerHTML=seats(d);
+ const label=pairLabel(s)+(running?'中':paused?'已暂停':'');
+ const reward=sharedReward(d);
+ $('#sharedRest').hidden=focus;
+ $('#sharedRest span').textContent=reward;
+ $('#roomBonus').hidden=focus;
+ $('#roomBonus').textContent=reward?'本轮奖励 · '+reward:'';
+ $('#roomSummary').textContent=d.lost?'网络中断，正在重连…':label+'  ·  ★ '+s.rounds+' 轮  ·  共 '+s.rounds*s.focus+' 分钟';
+ if(reward&&matchMedia('(max-height:700px) and (orientation:landscape)').matches)$('#roomSummary').textContent=label+' · '+reward;
+ $('#edit').hidden=focus;
+ $('#edit').innerHTML=icon('skip');$('#edit').title='跳过休息';$('#edit').setAttribute('aria-label','跳过休息');
+ $('#reset').hidden=!running&&!paused;$('#reset').style.opacity='';
+ const nextRun=icon(running?'pause':'play')+(running?'暂停':paused?'继续':waiting?'等待同伴':focus?'一起专注':'一起休息');
+ if($('#run').dataset.actionText!==nextRun){$('#run').innerHTML=nextRun;$('#run').dataset.actionText=nextRun}
+ for(const b of $$('#detail button, .nudge'))b.disabled=!!(d.sending||d.lost||(b.id==='run'&&waiting));
+ $('#quitRoom').textContent=d.host?'结束自习室':'离开自习室';
+ $('#inviteNow').textContent=d.host?'复制邀请链接':'查看自习室';
+ $('#format').textContent='专注 '+s.focus+' 分钟 · 短休 '+s.short+' 分钟 · 长休 '+s.long+' 分钟';
+ $('#expiry').textContent='房间将于 '+new Date(s.expires-d.offset).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 到期。请用原浏览器返回座位。';
+ $('#inviteLabel').hidden=$('#copyInvite').hidden=!d.host;
+}
+function drawPair(animate){
+ const d=duo,s=d.state,full=durationPair(s);
+ const left=s.until?Math.min(full,Math.max(0,s.until-Date.now()-d.offset)):s.left;
+ const sec=Math.ceil(left/1000),pair=[pad(Math.floor(sec/60)),pad(sec%60)],label=pair.join(':');
+ if($('#clock').getAttribute('aria-label')!==label){
+  $('#clock').setAttribute('aria-label',label);
+  document.title=label+' · 双人自习 · 暮刻'
+ }
+ pair.forEach((v,i)=>board(panels[i],v,animate));
+ $('#progress').style.transform='scaleX('+(1-left/full)+')';
+ if(!left&&!d.refreshing&&!d.sending&&!d.lost&&Date.now()>(d.retryAfter||0)){
+  d.retryAfter=Date.now()+1000;talk('sync')
+ }
+}
+function schedulePair(){
+ clearTimeout(pollId);if(!duo)return;
+ pollId=setTimeout(()=>talk('sync'),duo.lost?4500:document.hidden?9000:1700)
+}
+function exitPair(msg,forget=true){
+ const d=duo;
+ clearTimeout(pollId);
+ if(forget)lset(seatId(d.id,d.host),null);
+ duo=null;setFragment('');delete $('#run').dataset.actionText;$('#sharedRest').hidden=true;
+ $$('#manage[open],#confirmPair[open]').forEach(el=>el.close());
+ $('#app').classList.remove('paired','ready');$('#stage').classList.remove('duo');
+ $('#pairInfo').hidden=$('#peopleBtn').hidden=true;
+ $$('#detail button').forEach(b=>b.disabled=false);
+ switchMode(previousMode);say(msg)
+}
+async function talk(op,extra={}){
+ const d=duo;if(!d||d.sending)return;
+ const polling=op==='sync'||op==='wake';
+ if(polling&&d.refreshing)return;
+ clearTimeout(pollId);
+ const seq=d.seq=(d.seq||0)+1;
+ if(polling)d.refreshing=true;else{d.sending=true;pairButtons()}
+ try{
+  const s=await postPair(d,op,{version:d.state.version,...extra});
+  if(duo!==d||seq!==d.seq)return;
+  if(op==='leave'){exitPair(d.host?'自习室已结束':'已离开自习室');return}
+  const prev=d.state,was=peerPresent(d);
+  d.state=s;d.lost=false;
+  if(!was&&peerPresent(d)){if($('#manage').open)$('#copyHint').textContent='同伴已加入，关闭本窗口即可开始。';wakeUI();say(names[1-s.seat]+' 来啦，可以一起开始了')}
+  if(s.phase!==prev.phase||s.version!==prev.version){
+   wakeUI();if(s.phase!==prev.phase)say(s.phase==='focus'?'休息结束，准备下一轮吧':'一起完成了第 '+s.rounds+' 轮，休息 '+s[s.phase]+' 分钟吧')
+  }
+  if(op==='ping')say('已送给'+names[1-s.seat]+' ♡');
+  if(s.event&&s.event.at>d.lastPing){
+   d.lastPing=s.event.at;
+   if(s.now-s.event.at<30000)say(names[1-s.seat]+notices[s.event.kind])
+  }
+ }catch(e){
+  if(duo!==d||seq!==d.seq)return;
+  if(['expired','unauthorized'].includes(e.message)){exitPair(errorText[e.message]);return}
+  if(!errorText[e.message]||e.message==='service'){
+   d.lost=true;
+   if(op==='leave'){exitPair('连接中断，已返回单人模式，房间将到期失效。',false);return}
+  }
+  if(!polling)say(errorText[e.message]||errorText.service);
+ }finally{
+  if(polling)d.refreshing=false;else d.sending=false;
+  if(duo===d&&seq===d.seq){pairButtons();schedulePair()}
+ }
+}
+function manageRoom(){
+ $('#copyHint').textContent='';
+ $('#invite').value=location.origin+location.pathname+'#room='+duo.id;
+ if(!$('#manage').open)$('#manage').showModal()
+}
+$('#pairInfo').onclick=$('#peopleBtn').onclick=manageRoom;
+$('#invite').onclick=e=>e.target.select();
+async function copyInvite(){
+ if(!duo.host){manageRoom();return}
+ try{
+  await navigator.clipboard.writeText($('#invite').value);
+  if($('#manage').open)$('#copyHint').textContent='已复制，发给同伴就可以了。';else say('已复制邀请链接')
+ }catch{
+  manageRoom();$('#invite').focus();$('#invite').select();$('#copyHint').textContent='请长按或按 Ctrl+C 复制选中的链接。'
+ }
+}
+$('#copyInvite').onclick=$('#inviteNow').onclick=copyInvite;
+function pairConfirm(op){
+ const host=duo.host;
+ const [title,desc]=op==='leave'?(host?['结束自习室？','两个人都会退出，原邀请链接也会失效。']:['离开自习室？','你的座位将空出，房主仍可继续使用这个房间。']):op==='skip'?['跳过本次休息？','双方将一起回到下一轮专注。']:['重置本轮？','双方的本轮计时将归零，已完成的轮次保留。'];
+ $('#pairQuestion span').textContent=title;$('#why').textContent=desc;
+ $('#confirmPair').showModal();
+ const version=duo.state.version;
+ $('#confirmAct').onclick=()=>{$('#confirmPair').close();if(op!=='leave'&&version!==duo.state.version){say('计时已变化，请重新确认');return}talk(op)}
+}
+$('#quitRoom').onclick=()=>pairConfirm('leave');
+$$('.nudge').forEach(b=>b.onclick=()=>talk('ping',{kind:b.dataset.ping}));
+document.addEventListener('visibilitychange',()=>{if(duo&&!document.hidden)talk('wake')});
+window.addEventListener('online',()=>{if(duo)talk('wake')});
+function deepLink(){
+ if(duo)return;
+ const m=location.hash.match(/^#(host|room)=([a-f0-9]{40})$/);
+ if(m)showLobby(m[2],m[1]==='host'&&!!currentSlot(m[2],true),true);
+ else if(location.hash==='#study')showLobby()
+}
+window.addEventListener('hashchange',deepLink);
+
+style();deepLink();if(pom.ready&&!$('dialog[open]'))showGift();stay();setInterval(()=>draw(),100);
 </script>
 </body></html>
