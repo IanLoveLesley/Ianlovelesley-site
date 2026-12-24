@@ -118,6 +118,81 @@ nav button{height:36px;font-size:14px}
 }
 @media(max-height:380px){.actions button{height:34px;width:34px}#stage{width:min(calc(var(--size)*1vw),148dvh)}#logo{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#stage.pom{width:min(calc(var(--size)*.86vw),144dvh)}
+.pom #clock .panel{max-width:37%;aspect-ratio:192/148}
+.pom #clock .half svg{transform:none}
+.pom #clock .colon{width:8%;gap:5cqw}
+.pom #clock .colon:before,.pom #clock .colon:after{width:1.9cqw}
+.pom #status{bottom:calc(100% + clamp(18px,3.7dvh,40px));display:flex;align-items:center;justify-content:center;letter-spacing:0}
+#pomInfo{padding:10px 20px;gap:13px;font-size:15px;font-weight:500;max-width:96vw}
+#pomInfo b{font-weight:600}
+#pomInfo span:last-child{padding-left:13px;border-left:1px solid #ffffff40}
+.stars{display:inline-flex;gap:4px;color:#ffe1ab}
+.stars svg{width:17px;height:17px;stroke-width:1.7}
+.stars .lit{fill:#ffd680;stroke:#ffe7b2;filter:drop-shadow(0 0 5px #ffb13d55)}
+#track{position:absolute;top:calc(100% + 15px);width:81%;height:4px;left:9.5%;border-radius:12px;overflow:hidden;background:#07162480}
+#progress{height:100%;background:#ffda94;transform-origin:left}
+.resting #progress{background:#99eddb}
+.pom #detail{top:calc(100% + clamp(34px,5.5dvh,64px))}
+.pom .actions #run{background:#ffe0aa}
+.resting .actions #run{background:#bbf0de}
+#activity{font-size:15px;padding:5px 16px;max-width:min(92vw,640px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);color:#fff8e9;text-shadow:0 1px 6px #001120}
+#breakCard{text-align:center;background:linear-gradient(162deg,#233f54,#102232 75%);padding:26px}
+#breakCard h2{margin:14px 0 7px;justify-content:center;font-size:24px}
+#breakCard .close{position:absolute;top:15px;right:15px}
+#breakCard .stars{margin:15px 0 4px;gap:10px}
+#breakCard .stars svg{width:26px;height:26px}
+@keyframes twinkle{0%{transform:scale(.6) rotate(-15deg)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){#breakCard[open] .lit{animation:twinkle .6s ease-out}}
+#gift{font-size:19px;font-weight:550;margin:14px 0 5px;line-height:1.6;overflow-wrap:anywhere}
+#suggest{background:#ffffff0b;border:1px solid #fff2;border-radius:16px;margin:20px 0 14px;padding:16px 12px 8px}
+#rewardTitle{color:#ffda94;font-size:14px;letter-spacing:.06em}
+#nextGift,#later{font-size:15px;color:#d1dfed;padding:9px 16px;border-radius:16px}
+#claim{background:#ffe0aa;font-size:17px}
+#pomPrefs .row input{color:#ffe0aa;text-align:center;background:#091b2b;border:1px solid #fff2;border-radius:8px;font-size:17px;width:72px;padding:6px 4px}
+#pomPrefs h2{margin-bottom:8px}
+#pomPrefs details{padding:12px 0;border-top:1px solid #fff2}
+#pomPrefs summary{cursor:pointer}
+#pomPrefs textarea{font:inherit;font-size:16px;color:#fff;background:#081823;border:1px solid #fff2;border-radius:8px;width:100%;padding:8px;resize:vertical}
+#pomPrefs details label{display:block;font-size:14px;color:#d4e0ec;margin-top:12px}
+#pomTab{position:relative}
+#pomTab.waiting:after{content:"";width:8px;height:8px;position:absolute;background:#ffbd6f;top:5px;right:8px;border-radius:50%}
+#pomTab.waiting[aria-pressed=true]:after{display:none}
+#pomTab[aria-pressed=true] svg{color:#af422e}
+#pomTip{margin:8px 0 12px;line-height:1.6}
+#pomInfo .stars:empty{display:none}
+#pomInfo .stars{min-width:0}
+#pomInfo .stars svg{flex-shrink:1;min-width:0}
+#pomInfo .stars:has(svg:nth-child(7)){gap:1px}
+#breakCard .stars:has(svg:nth-child(7)){gap:4px}
+#breakCard .stars:has(svg:nth-child(7)) svg{width:21px}
+#reset:disabled{cursor:default}
+@media(max-width:640px){
+ nav{max-width:96vw;width:max-content}
+ nav button{padding:0 2.9vw;gap:4px;font-size:14px}
+ nav svg{width:17px;height:17px}
+ #stage.pom{width:min(98vw,calc(var(--size)*1.16vw),132dvh)}
+ .pom #clock .panel{max-width:44%;aspect-ratio:192/179}
+ #pomInfo{padding:9px 13px;gap:9px;font-size:14px}
+ #pomInfo .stars{gap:2px}
+ #pomInfo .stars svg{width:14px;height:14px}
+ #pomInfo span:last-child{padding-left:9px}
+}
+@media(max-width:375px){nav button{padding:0 2.3vw}nav svg{width:15px}#pomInfo{gap:6px;padding:9px}#pomInfo .stars svg{width:12px;height:12px}}
+@media(max-width:340px){nav svg{display:none}nav button{padding:0 3vw}#pomInfo{font-size:13px}}
+@media(max-height:640px) and (orientation:landscape){
+ #stage.pom{width:min(calc(var(--size)*.86vw),113dvh);top:46%}
+ .pom #clock .panel{max-width:37%;aspect-ratio:192/148}
+ .pom #status{bottom:calc(100% + 3dvh)}
+ #pomInfo{padding:5px 14px;font-size:14px}
+ #track{top:calc(100% + 6px);height:3px}
+ .pom #detail{top:calc(100% + 4.5dvh)}
+ #activity{display:none}
+ .pom .actions{gap:10px}
+ .pom .actions #run{padding:0 20px}
+}
+@media(max-height:380px){#stage.pom{width:99dvh;top:44%}#pomInfo{padding:4px 12px}}
+@media(max-height:560px) and (orientation:portrait){#activity{display:none}}
 </style>
 <body>
 <div id="app">
@@ -127,14 +202,14 @@ nav button{height:36px;font-size:14px}
 <div class="tools"><button id="background" data-icon="picture">背景</button><button id="settings" data-icon="settings" title="显示设置" aria-label="显示设置"></button><button id="full" data-icon="full" title="全屏 (F)" aria-label="全屏"></button></div>
 </header>
 <main id="stage">
-<div id="status" hidden><span id="message" role="status"></span></div>
+<div id="status" hidden><button class="glass" id="pomInfo" title="番茄钟设置" hidden><b id="phase"></b><span id="groupStars" class="stars"></span><span id="today"></span></button><span id="message" role="status"></span></div>
 <div id="clock" role="timer" aria-live="off">
 <div class="panel"></div><div class="colon"></div><div class="panel"></div><div class="colon seconds"></div><div class="panel seconds"></div>
 <span id="ampm"></span></div>
-<div id="detail"><div id="date"><span id="day"></span><i></i><span id="week"></span></div>
+<div id="track" hidden><div id="progress"></div></div><div id="detail"><span class="glass" id="activity" hidden></span><div id="date"><span id="day"></span><i></i><span id="week"></span></div>
 <div class="actions" hidden><button id="reset" data-icon="reset" title="重置" aria-label="重置"></button><button id="run">开始</button><button id="edit" data-icon="edit" aria-label="设置时长" title="设置时长"></button></div></div>
 </main>
-<nav class="glass" aria-label="模式"><button data-mode="clock" data-icon="clock" aria-pressed="true">时钟</button><button data-mode="timer" data-icon="timer" aria-pressed="false">倒计时</button><button data-mode="watch" data-icon="watch" aria-pressed="false">秒表</button></nav>
+<nav class="glass" aria-label="模式"><button data-mode="clock" data-icon="clock" aria-pressed="true">时钟</button><button id="pomTab" data-mode="pom" data-icon="tomato" aria-pressed="false">番茄钟</button><button data-mode="timer" data-icon="timer" aria-pressed="false">倒计时</button><button data-mode="watch" data-icon="watch" aria-pressed="false">秒表</button></nav>
 <div class="glass" id="toast" role="status" hidden></div>
 </div>
 <dialog id="display"><h2>显示设置<button class="close" data-icon="close" aria-label="关闭"></button></h2>
@@ -161,10 +236,34 @@ nav button{height:36px;font-size:14px}
 <form><div class="fields"><label><input id="hh" inputmode="numeric" maxlength="2">时</label><label><input id="mm" inputmode="numeric" maxlength="2">分</label><label><input id="ss" inputmode="numeric" maxlength="2">秒</label></div>
 <div id="picks"><button type="button" data-min="5">5 分钟</button><button type="button" data-min="15">15 分钟</button><button type="button" data-min="25">25 分钟</button><button type="button" data-min="45">45 分钟</button></div>
 <small id="validation" role="alert"></small><button class="solid">确定</button></form></dialog>
+<dialog id="pomPrefs" aria-labelledby="prefHeading">
+<h2 id="prefHeading">番茄钟设置<button class="close" data-icon="close" aria-label="关闭"></button></h2>
+<form id="pomForm">
+<label class="row">专注时长（分钟）<input type="number" min="1" max="99" required inputmode="numeric" name="focus"></label>
+<label class="row">短休息（分钟）<input type="number" min="1" max="99" required inputmode="numeric" name="brief"></label>
+<label class="row">长休息（分钟）<input type="number" min="1" max="99" required inputmode="numeric" name="long"></label>
+<label class="row">每几轮长休息<input type="number" min="2" max="8" required inputmode="numeric" name="every"></label>
+<details><summary>自定义休息奖励</summary>
+<small>每行写一个，休息时随机抽取。留空使用默认奖励。</small>
+<label>短休息<textarea name="shortList" rows="3" maxlength="800" placeholder="泡杯喜欢的茶&#10;去窗边吹吹风"></textarea></label>
+<label>长休息<textarea name="longList" rows="3" maxlength="800" placeholder="弹一会儿琴&#10;出门散个步"></textarea></label>
+</details>
+<small id="pomTip"></small><button class="solid">保存设置</button>
+</form></dialog>
+<dialog id="breakCard" aria-labelledby="celebration"><button class="close" data-icon="close" aria-label="关闭"></button>
+<div class="stars" id="prizeStars"></div><h2 id="celebration">专注完成</h2>
+<small id="score"></small>
+<div id="suggest"><div id="rewardTitle"></div><div id="gift" aria-live="polite"></div>
+<button id="nextGift" data-icon="reset">换一个</button></div>
+<button id="claim" class="solid"></button><button id="later">稍后再休息</button>
+</dialog>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icons={
+tomato:'<path d="M12 7C6 4 2 8 2 13c0 5 4 9 10 9s10-4 10-9c0-5-4-9-10-6ZM12 7q1-4-2-5M6 4q3 0 6 3 3-3 6-3M9 10l3-3 3 3"/>',
+gift:'<rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13m0-13c-1-7-8-7-7-3 0 3 4 3 7 3s7 0 7-3c1-4-6-4-7 3Z"/>',
+skip:'<path d="m5 5 10 7-10 7zM19 5v14"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
 timer:'<path d="M5 3h14M5 21h14M7 3v3q0 3 5 6 5-3 5-6V3M7 21v-3q0-3 5-6 5 3 5 6v3M10 7h4"/>',
 watch:'<circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4"/>',
@@ -214,6 +313,157 @@ function board(el,value,move){
 let mode='clock',lastDay='',finished=false;
 const states={watch:{elapsed:0,start:null},timer:{elapsed:0,start:null}};
 function elapsed(s,now){return s.elapsed+(s.start===null?0:Math.max(0,now-s.start))}
+// Only a completed focus interval earns a star. Breaks wait for user input.
+const pomKey='muke-pomodoro-v1';
+function dayKey(ms){const d=new Date(ms);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function freshPom(now){
+ return {focus:25,brief:5,long:15,every:4,shortList:'',longList:'',phase:'focus',
+  start:null,elapsed:0,minutes:25,cycle:0,goal:4,stamp:dayKey(now),rounds:0,studied:0,gift:'',ready:false};
+}
+function loadPom(){
+ const data=freshPom(Date.now());
+ try{
+  const p=JSON.parse(localStorage.getItem(pomKey));
+  if(p&&['focus','brief','long'].includes(p.phase)&&['focus','brief','long','minutes'].every(k=>Number.isInteger(p[k])&&p[k]>=1&&p[k]<=99)
+    &&['every','goal'].every(k=>Number.isInteger(p[k])&&p[k]>=2&&p[k]<=8)
+    &&Number.isFinite(p.elapsed)&&p.elapsed>=0&&(p.start===null||Number.isFinite(p.start))
+    &&Number.isInteger(p.cycle)&&p.cycle>=0&&p.cycle<=8)return Object.assign(data,p)
+ }catch{}
+ return data
+}
+let pom=loadPom(),pomStorageError=false;
+function persistPom(){
+ try{localStorage.setItem(pomKey,JSON.stringify(pom))}
+ catch{if(!pomStorageError){say('当前浏览器限制存储，专注进度仅在本页有效');pomStorageError=true}}
+}
+function rollover(now){
+ const key=dayKey(now);
+ if(key===pom.stamp)return false;
+ pom.stamp=key;pom.rounds=0;pom.studied=0;return true
+}
+function stars(){
+ return Array.from({length:pom.goal},(_,i)=>'<svg viewBox="0 0 24 24" aria-hidden="true" class="'+(i<pom.cycle?'lit':'')+'"><path d="m12 2 3.1 6.4 7 1-5 4.9 1.2 7-6.3-3.4-6.3 3.4 1.2-7-5-4.9 7-1Z"/></svg>').join('')
+}
+const shortIdeas=['去窗边看一会儿远处的风景','给自己泡杯喜欢的茶','听一首最近很喜欢的歌','闭上眼睛，靠着椅背放松一会儿','画个小涂鸦，画完就收笔','翻一张让你开心的老照片','站起来活动一下肩膀，接杯水'];
+const longIdeas=['戴上耳机，去楼下散个步','弹一小段喜欢的曲子','看看窗外，吃点喜欢的水果','给想念的人打个电话','挑一本闲书，读上几页','安安静静地趴一会儿'];
+function ideas(){
+ const long=pom.phase==='long';
+ const custom=(long?pom.longList:pom.shortList).split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
+ return custom.length?[...new Set(custom)]:long?longIdeas:shortIdeas;
+}
+function drawGift(){
+ const list=ideas(),choices=list.filter(x=>x!==pom.gift);
+ pom.gift=choices.length?choices[Math.floor(Math.random()*choices.length)]:list[0]
+}
+function restName(){return pom.phase==='long'?'长休息':'短休息'}
+function updateGift(){
+ $('#gift').textContent=pom.gift;$('#nextGift').hidden=ideas().length<2;
+ $('#prizeStars').innerHTML=stars();
+ $('#celebration').textContent=pom.phase==='long'?'集满 '+pom.goal+' 颗星！':'点亮第 '+pom.cycle+' 颗星';
+ $('#score').textContent='本组完成 '+pom.cycle+' / '+pom.goal+' 轮';
+ $('#rewardTitle').textContent=restName()+' · '+pom.minutes+' 分钟';
+ $('#claim').textContent='开始休息 '+pom.minutes+' 分钟';
+}
+function showGift(){updateGift();if(!$('#breakCard').open)$('#breakCard').showModal()}
+function newInterval(phase){
+ pom.phase=phase;pom.minutes=pom[phase];pom.elapsed=0;pom.start=null;
+}
+function endBreak(){
+ if(pom.phase==='long'||pom.cycle>=pom.every)pom.cycle=0;
+ pom.goal=pom.every;pom.ready=false;newInterval('focus')
+}
+function finishFocus(endAt){
+ rollover(endAt);
+ pom.rounds++;pom.studied+=pom.minutes;pom.cycle++;
+ newInterval(pom.cycle>=pom.goal?'long':'brief');
+ pom.ready=true;drawGift()
+}
+function pomTick(now){
+ const running=pom.start!==null;
+ if(running&&elapsed(pom,now)>=pom.minutes*60000){
+  const done=pom.phase==='focus';
+  if(done)finishFocus(pom.start+pom.minutes*60000-pom.elapsed);
+  else endBreak();
+  rollover(now);persistPom();wakeUI();buttons();
+  const text=done?'专注完成，休息奖励已解锁':'休息结束，可以开始下一轮了';
+  document.title=text+' · 暮刻';
+  if(done&&mode==='pom'&&!$('dialog[open]'))showGift();else say(text);
+ }else if(rollover(now)){persistPom();if(mode==='pom')pomButtons()}
+ if(mode!=='pom')return;
+ const duration=pom.minutes*60000;
+ const used=Math.min(duration,elapsed(pom,now)),sec=Math.ceil((duration-used)/1000);
+ const pair=[pad(Math.floor(sec/60)),pad(sec%60)];
+ $('#progress').style.transform='scaleX('+(used/duration)+')';
+ const label=pair.join(':');
+ if($('#clock').getAttribute('aria-label')!==label){
+  $('#clock').setAttribute('aria-label',label);
+  if(pom.start!==null)document.title=label+' · '+(pom.phase==='focus'?'专注':restName())+' · 暮刻'
+ }
+ return pair
+}
+function pomButtons(){
+ const running=pom.start!==null,focused=pom.phase==='focus',waiting=pom.ready;
+ $('#stage').classList.toggle('resting',!focused);
+ $('#phase').textContent=(focused?'专注':restName())+(running?'中':pom.elapsed?'暂停':'');
+ $('#groupStars').innerHTML=stars();
+ $('#groupStars').setAttribute('aria-label','本组 '+pom.cycle+' / '+pom.goal+' 轮');
+ $('#today').textContent='今日 '+pom.rounds+' 轮 · '+pom.studied+' 分钟';
+ $('#activity').hidden=focused;
+ $('#pomInfo').title=focused?'番茄钟设置':waiting?'领取休息':'本组进度';
+ $('#activity').textContent=waiting?'休息奖励已解锁':pom.gift;
+ $('#activity').title=pom.gift;
+ $('#reset').hidden=waiting;
+ $('#reset').disabled=!running&&!pom.elapsed&&focused;
+ $('#reset').style.opacity=$('#reset').disabled?'.6':'1';
+ $('#edit').hidden=running&&focused;
+ $('#edit').title=!focused?'跳过休息':'番茄钟设置';
+ $('#edit').setAttribute('aria-label',$('#edit').title);
+ $('#edit').innerHTML=icon(!focused?'skip':'settings');
+ $('#run').innerHTML=icon(waiting?'gift':running?'pause':'play')+(waiting?'领取休息':running?'暂停':pom.elapsed?'继续':focused?'开始专注':'开始休息');
+ $('.actions').classList.toggle('fixed',!running)
+}
+function pomToggle(){
+ if(pom.ready){showGift();return}
+ if(pom.start===null)pom.start=Date.now();
+ else{pom.elapsed=elapsed(pom,Date.now());pom.start=null}
+ persistPom();document.title='暮刻 · 翻页时钟';$('#clock').removeAttribute('aria-label');buttons();draw(false);wakeUI()
+}
+function pomReset(){
+ if(pom.ready)return;
+ pom.start=null;pom.elapsed=0;pom.minutes=pom[pom.phase];
+ persistPom();document.title='暮刻 · 翻页时钟';$('#clock').removeAttribute('aria-label');buttons();draw(false);wakeUI()
+}
+$('#nextGift').onclick=()=>{drawGift();persistPom();updateGift();pomButtons()};
+$('#later').onclick=()=>$('#breakCard').close();
+$('#claim').onclick=()=>{
+ if(!pom.ready)return;
+ $('#breakCard').close();pom.ready=false;pomToggle()
+};
+function pomEdit(){
+ if(pom.phase!=='focus'){
+  endBreak();persistPom();buttons();draw(false);document.title='暮刻 · 翻页时钟';wakeUI();return
+ }
+ const f=$('#pomForm');
+ for(const field of f.querySelectorAll('[name]'))field.value=pom[field.name];
+ $('#pomTip').textContent='每完成一轮点亮一颗星，集满一组获得长休息。'+(pom.elapsed?'本轮暂停中，时长修改将在下一轮或重置后生效。':'');
+ $('#pomPrefs').showModal()
+}
+$('#pomForm').onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ for(const key of ['focus','brief','long','every'])pom[key]=Number(f.get(key));
+ for(const key of ['shortList','longList'])pom[key]=String(f.get(key)).trim();
+ if(!pom.elapsed&&pom.start===null)pom.minutes=pom[pom.phase];
+ if(pom.phase==='focus'&&pom.cycle<pom.every)pom.goal=pom.every;
+ persistPom();$('#pomPrefs').close();buttons();draw(false);wakeUI();
+ if(pom.goal!==pom.every)say('新的轮数设置将从下一组生效')
+};
+window.addEventListener('storage',e=>{
+ if(e.key!==pomKey||!e.newValue)return;
+ pom=loadPom();
+ if($('#breakCard').open){if(pom.ready)updateGift();else $('#breakCard').close()}
+ if($('#pomPrefs').open)$('#pomPrefs').close();
+ buttons();draw(false);wakeUI()
+});
 function draw(animate=true){
  const now=Date.now(),d=new Date(now);
  const t=states.timer,w=states.watch;
@@ -223,6 +473,8 @@ function draw(animate=true){
   if(mode==='timer' && prefs.flip)$('#clock').animate([{opacity:1},{opacity:.5},{opacity:1}],{duration:800,iterations:3});
  }
  if(w.start!==null&&elapsed(w,now)>=359999000){w.start=null;w.elapsed=359999000;buttons();say('秒表已达 99 小时 59 分 59 秒')}
+ const pomParts=pomTick(now);
+ if(mode==='pom'){pomParts.forEach((v,i)=>board(panels[i],v,animate));return}
  let parts;
  if(mode==='clock'){
   const day=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
@@ -239,8 +491,16 @@ function draw(animate=true){
 function buttons(){
  const isClock=mode==='clock',timer=mode==='timer',s=states[mode],run=s&&s.start!==null;
  $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ const isPom=mode==='pom';
+ $('#stage').classList.toggle('pom',isPom);
+ $('#pomTab').classList.toggle('waiting',pom.ready);
+ $('#pomInfo').hidden=$('#track').hidden=!isPom;$('#message').hidden=isPom;
  $('#date').hidden=!isClock||!prefs.dates;$('.actions').hidden=isClock;$('#status').hidden=isClock;
- $('#clock').classList.toggle('short',isClock&&!prefs.seconds);$('#ampm').hidden=!isClock;
+ $('#clock').classList.toggle('short',isPom||(isClock&&!prefs.seconds));$('#ampm').hidden=!isClock;
+ if(isPom){pomButtons();return}
+ $('#stage').classList.remove('resting');$('#activity').hidden=true;
+ $('#reset').disabled=false;$('#reset').hidden=false;$('#reset').style.opacity='';
+ $('#edit').innerHTML=icon('edit');$('#edit').title='设置时长';$('#edit').setAttribute('aria-label','设置时长');
  $('#edit').hidden=!timer||run;
  if(!isClock){
   const done=timer&&finished;
@@ -249,15 +509,22 @@ function buttons(){
   $('.actions').classList.toggle('fixed',!run);
  }
 }
-function switchMode(m){document.title='暮刻 · 翻页时钟';mode=m;buttons();draw(false);wakeUI()}
+function switchMode(m){
+ if(location.hash==='#pomodoro'&&m!=='pom')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ document.title='暮刻 · 翻页时钟';mode=m;buttons();draw(false);wakeUI();if(m==='pom'&&pom.ready&&!$('dialog[open]'))showGift()}
 $$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
 function reset(){
+ if(mode==='pom'){pomReset();return}
  if(mode==='clock')return;
  states[mode]={elapsed:0,start:null};
  if(mode==='timer'){finished=false;document.title='暮刻 · 翻页时钟'}
  buttons();draw(false);wakeUI();
 }
 function toggle(){
+ if(mode==='pom'){
+  const prev=pom.phase;
+  draw(false);if(pom.phase===prev)pomToggle();return
+ }
  if(mode==='clock')return;
  draw(false);
  if((mode==='timer'&&finished)||(mode==='watch'&&states.watch.elapsed>=359999000))reset();
@@ -269,7 +536,8 @@ $('#reset').onclick=reset;$('#run').onclick=toggle;
 const fields=$$('.fields input');
 function fill(n){const a=split(n);fields.forEach((f,i)=>f.value=a[i]);$('#validation').textContent=''}
 fields.forEach(f=>{f.onfocus=()=>f.select();f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,2)});
-$('#edit').onclick=()=>{fill(prefs.total);$('#setTime').showModal()};
+$('#pomInfo').onclick=()=>{if(pom.start===null&&!pom.ready&&pom.phase==='focus')pomEdit();else if(pom.ready)showGift();else say(pom.phase==='focus'?'暂停计时后可以调整番茄钟设置':'休息结束后可以调整番茄钟设置')};
+$('#edit').onclick=()=>{if(mode==='pom'){pomEdit();return}fill(prefs.total);$('#setTime').showModal()};
 $$('[data-min]').forEach(b=>b.onclick=()=>fill(+b.dataset.min*60));
 $('form').onsubmit=e=>{
  e.preventDefault();
@@ -367,7 +635,7 @@ let hideTimer;
 function wakeUI(){
  clearTimeout(hideTimer);document.body.classList.remove('idle');
  if(prefs.hide&&isFull())hideTimer=setTimeout(()=>{
-  if(!$('dialog[open]')&&(mode==='clock'||states[mode].start!==null))document.body.classList.add('idle')
+  if(!$('dialog[open]')&&(mode==='clock'||(mode==='pom'?pom:states[mode]).start!==null))document.body.classList.add('idle')
  },3800)
 }
 ['pointerdown','pointermove','keydown','focusin'].forEach(k=>document.addEventListener(k,wakeUI,{passive:true}));
@@ -378,6 +646,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{if(e.detail&&e.target.closest('button'))e.target.closest('button').blur()});
 document.onvisibilitychange=()=>{if(!document.hidden){draw(false);stay();wakeUI()}};
-style();stay();setInterval(()=>draw(),100);
+if(pom.start!==null||pom.ready||pom.elapsed||pom.phase!=='focus'||location.hash==='#pomodoro')mode='pom';
+style();if(pom.ready&&!$('dialog[open]'))showGift();stay();setInterval(()=>draw(),100);
 </script>
 </body></html>
