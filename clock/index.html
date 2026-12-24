@@ -260,6 +260,55 @@ nav button{height:36px;font-size:14px}
 @media(max-width:360px){#app #logo{font-size:0;gap:0}#social svg{width:16px}}
 @media(max-height:700px) and (orientation:landscape){#sharedRest:not([hidden]){display:none}#app.paired #roomSummary{max-width:92vw;white-space:normal}}
 @media(max-width:700px) and (max-height:460px){.paired #logo{font-size:0;gap:0}}
+
+#lobby,#myPlan,#manage{width:min(420px,94vw);max-height:94dvh}
+#lobby .twins{font-size:25px;margin:8px auto 12px}
+#lobby h2,#myPlan h2,#manage h2{margin-bottom:12px}
+#lobby #intro{margin:10px 0 16px;font-size:15px;color:#e6edf5}
+#lobby small{margin:6px 0 10px}
+.localTask{display:block;color:#dbe6ef;font-size:14px}
+.localTask input,.planRow input[type=number]{background:#081823;border-radius:10px;border:1px solid #ffffff25;height:42px;font-size:16px;padding:0 11px;color:white}
+.localTask input{display:block;margin:5px 0 14px;width:100%}
+.localTask input::placeholder{color:#92a6b5}
+.duoFields{margin:6px 0 11px;gap:9px}
+.duoFields label{flex:1;min-width:0}
+.duoFields input{height:52px;font-size:24px;border:1px solid #ffffff1a;margin-bottom:4px;appearance:textfield;-moz-appearance:textfield}
+.duoFields input::-webkit-inner-spin-button,.duoFields input::-webkit-outer-spin-button{appearance:none}
+.duoFields input:disabled{color:#9cadba;background:#ffffff0a}
+.planRow{display:flex;align-items:center;justify-content:space-between;min-height:45px;font-size:15px;gap:8px}
+.planRow input[type=number]{text-align:center;width:64px;height:35px;color:#ffd897;padding:0}
+#planError{font-size:14px;color:#ffca99}
+#planHint{margin:6px 0 14px}
+#manage #format{font-size:15px;margin:14px 0 5px}
+#manage #seats{flex-wrap:wrap;white-space:nowrap;font-size:14px}
+#manage #seats span{gap:4px}
+#awayBtn,#adjust{display:flex;width:100%;padding:11px 10px;border-radius:14px;background:#ffffff0e;border:1px solid #ffffff1f;margin:12px 0}
+#quitRoom{font-size:14px;margin-top:0;padding:6px 0}
+#pairPeople{font-variant-numeric:tabular-nums}
+#roomSummary{display:flex;align-items:center;gap:.65em;letter-spacing:.02em;max-width:92vw}
+#currentGoal{max-width:min(18em,32vw);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#ffe0ab;font-weight:600}
+#currentGoal:empty{display:none}
+#myTime{white-space:nowrap;font-weight:500}
+#pairPeople .timeStatus{font-variant-numeric:tabular-nums}
+#pairPeople .linker{font-size:17px}
+#pairPeople .timeStatus{font-weight:500}
+#peopleBtn{cursor:pointer}
+@media(max-width:480px){
+ #roomSummary{font-size:13px;padding:7px 11px}
+ #pairPeople{font-size:14px;gap:8px}
+ #pairPeople .timeStatus{gap:4px}
+ #currentGoal{max-width:25vw}
+}
+@media(max-height:680px){
+ #lobby .twins{display:none}
+ #lobby #intro{margin:6px 0}
+ #currentGoal{max-width:18vw}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #roomSummary{padding:4px 11px}
+ #pairPeople .linker{font-size:13px}
+ #stage.duo #status{bottom:calc(100% + 2.2dvh)}
+}
 </style>
 <body>
 <div id="app">
@@ -269,7 +318,7 @@ nav button{height:36px;font-size:14px}
 <div class="tools"><button id="together" data-icon="duo">一起自习</button><button id="pairInfo" hidden data-icon="duo">自习室</button><button id="background" data-icon="picture">背景</button><button id="settings" data-icon="settings" title="显示设置" aria-label="显示设置"></button><button id="full" data-icon="full" title="全屏 (F)" aria-label="全屏"></button></div>
 </header>
 <main id="stage">
-<div id="status" hidden><button id="peopleBtn" hidden aria-label="查看自习室和邀请链接"><span id="pairPeople"></span><span id="roomSummary"></span></button><button class="glass" id="pomInfo" title="番茄钟设置" hidden><b id="phase"></b><span id="groupStars" class="stars"></span><span id="today"></span></button><span id="message" role="status"></span></div>
+<div id="status" hidden><button id="peopleBtn" hidden aria-label="查看自习室和邀请链接"><span id="pairPeople"></span><span id="roomSummary"><b id="currentGoal"></b><span id="myTime"></span></span></button><button class="glass" id="pomInfo" title="番茄钟设置" hidden><b id="phase"></b><span id="groupStars" class="stars"></span><span id="today"></span></button><span id="message" role="status"></span></div>
 <div id="clock" role="timer" aria-live="off">
 <div class="panel"></div><div class="colon"></div><div class="panel"></div><div class="colon seconds"></div><div class="panel seconds"></div>
 <span id="ampm"></span></div>
@@ -328,29 +377,48 @@ nav button{height:36px;font-size:14px}
 <dialog id="lobby" aria-labelledby="lobbyTitle">
 <h2 id="lobbyTitle">一起自习<button class="close" data-icon="close" aria-label="关闭"></button></h2>
 <div class="twins" aria-hidden="true"><b class="buddy"></b><span>✧</span><b class="buddy red"></b></div>
-<p id="intro">把邀请链接发给对方，两个人到齐就能开始。</p>
+<p id="intro"></p>
 <form id="pairForm">
-<div class="fields" id="pairTimes">
-<label><input type="number" min="1" max="99" required name="focus" value="25">专注</label>
-<label><input type="number" min="1" max="99" required name="short" value="5">短休</label>
-<label><input type="number" min="1" max="99" required name="long" value="15">长休</label>
+<div id="pairTimes"><label class="localTask">我的任务 · 仅自己可见<input name="task" autocomplete="off" maxlength="32" placeholder="例如，做完一套概率论"></label>
+<div class="fields duoFields">
+<label><input type="number" min="1" max="99" required name="focus" value="25">专注（分）</label>
+<label><input type="number" min="1" max="99" required name="short" value="5">短休（分）</label>
+<label><input type="number" min="1" max="99" required name="long" value="15">长休（分）</label>
 </div>
-<small id="rule">时长单位为分钟，每 4 轮解锁一次长休息。</small>
-<small>两席共享计时，双方都能暂停。链接有效期 12 小时，请只发给同伴。背景照片仅保留在本机。</small>
+<label class="planRow">每几轮长休息<input type="number" required min="2" max="8" name="every" value="4"></label>
+<label class="planRow">向同伴显示我的计时<input name="share" type="checkbox" checked></label>
+</div>
+<small>关闭计时分享后，同伴只看到你是否在线。邀请链接有效期 12 小时，请只发给同伴。</small>
 <p id="lobbyError" role="alert"></p>
 <button class="solid" id="enter">创建自习室</button>
 </form>
 <button id="returnRoom" hidden>回到上次的自习室</button>
 </dialog>
-<dialog id="manage" aria-labelledby="duoHeading">
+<dialog id="myPlan" aria-labelledby="myHeading">
+<h2 id="myHeading">我的自习安排<button class="close" data-icon="close" aria-label="关闭"></button></h2>
+<form id="planForm"><label class="localTask">我的任务 · 仅自己可见<input name="task" autocomplete="off" maxlength="32" placeholder="例如，做完一套概率论"></label>
+<div class="fields duoFields">
+<label><input type="number" min="1" max="99" required name="focus" value="25">专注（分）</label>
+<label><input type="number" min="1" max="99" required name="short" value="5">短休（分）</label>
+<label><input type="number" min="1" max="99" required name="long" value="15">长休（分）</label>
+</div>
+<label class="planRow">每几轮长休息<input type="number" required min="2" max="8" name="every" value="4"></label>
+<label class="planRow">向同伴显示我的计时<input name="share" type="checkbox" checked></label>
+
+<small id="planHint"></small>
+<div id="planError" role="alert"></div>
+<button id="savePlan" class="solid">保存我的设置</button>
+</form>
+</dialog>
+<dialog id="manage"  aria-labelledby="duoHeading">
 <h2 id="duoHeading">双人自习室<button class="close" data-icon="close" aria-label="关闭"></button></h2>
 <div id="seats"></div>
-<p id="format"></p><p id="roomBonus" hidden></p>
+<p id="format"></p><button id="adjust" data-icon="settings">我的自习安排</button><p id="roomBonus" hidden></p>
 <label id="inviteLabel">邀请链接<input id="invite" type="text" readonly aria-label="邀请链接"></label>
 <button class="solid" id="copyInvite">复制邀请链接</button>
-<small id="copyHint" role="status"></small>
+<button id="backToSeat" class="solid" style="margin-top:4px">回到我的座位</button><small id="copyHint" role="status"></small>
 <small id="expiry"></small>
-<button id="quitRoom">离开自习室</button>
+<button id="awayBtn">暂离并保留座位</button><button id="quitRoom">离开自习室</button>
 </dialog>
 <dialog id="confirmPair" aria-labelledby="pairQuestion">
 <h2 id="pairQuestion"><span></span><button class="close" data-icon="close" aria-label="关闭"></button></h2>
@@ -644,7 +712,7 @@ const fields=$$('#setTime .fields input');
 function fill(n){const a=split(n);fields.forEach((f,i)=>f.value=a[i]);$('#validation').textContent=''}
 fields.forEach(f=>{f.onfocus=()=>f.select();f.oninput=()=>f.value=f.value.replace(/\D/g,'').slice(0,2)});
 $('#pomInfo').onclick=()=>{if(pom.start===null&&!pom.ready&&pom.phase==='focus')pomEdit();else if(pom.ready)showGift();else say(pom.phase==='focus'?'暂停计时后可以调整番茄钟设置':'休息结束后可以调整番茄钟设置')};
-$('#edit').onclick=()=>{if(mode==='duo'){pairConfirm('skip');return}if(mode==='pom'){pomEdit();return}fill(prefs.total);$('#setTime').showModal()};
+$('#edit').onclick=()=>{if(mode==='duo'){if(duo.state.phase==='focus')planDialog();else pairConfirm('skip');return}if(mode==='pom'){pomEdit();return}fill(prefs.total);$('#setTime').showModal()};
 $$('[data-min]').forEach(b=>b.onclick=()=>fill(+b.dataset.min*60));
 $('form').onsubmit=e=>{
  e.preventDefault();
@@ -718,7 +786,7 @@ async function stay(){
  catch{prefs.awake=false;$('#awake').checked=false;save();$('#display small').textContent='当前环境无法保持常亮，请检查系统休眠设置。';if(!$('#display').open)say('当前环境无法保持屏幕常亮')}
  finally{waiting=false}
 }
-$$('input[type=checkbox],input[type=range]').forEach(el=>{
+$$('#display input[type=checkbox],input[type=range]').forEach(el=>{
  const key=el.id,flag=el.type==='checkbox';el[flag?'checked':'value']=prefs[key];
  el.oninput=()=>{prefs[key]=flag?el.checked:+el.value;save();style();if(key==='awake')stay()}
 });
@@ -760,7 +828,7 @@ const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),n=>n.to
 const validId=x=>/^[0-9a-f]{40}$/.test(x||'');
 const lget=k=>{try{return localStorage.getItem('muke-'+k)}catch{return null}};
 function lset(k,v){try{if(v)localStorage.setItem('muke-'+k,v);else localStorage.removeItem('muke-'+k)}catch{}}
-const errorText={expired:'房间已过期或已关闭，请创建新房间。',full:'两个座位都有人了，请让同伴退出或新建房间。',unauthorized:'座位已释放，请重新打开邀请链接。',slow:'稍等几秒再送出鼓励吧。',waiting:'等同伴上线，再一起开始。',invalid:'请检查邀请链接和时长。',changed:'同伴已调整计时，正在同步。',busy:'正在同步，请稍后再试。',service:'暂时连不上自习室，请检查网络后重试。'};
+const errorText={expired:'房间已过期或已关闭，请创建新房间。',full:'两个座位都有人了，请让同伴退出或新建房间。',unauthorized:'座位已释放，请重新打开邀请链接。',slow:'稍等几秒再送出鼓励吧。',away:'你已在其他页面暂离，座位已保留。',active:'本轮已开始，重置后可以更改本轮时长。',invalid:'请检查邀请链接和时长。',changed:'计时已变化，请再试一次。',busy:'正在同步，请稍后再试。',service:'暂时连不上自习室，请检查网络后重试。'};
 const names=['蓝蓝','红红'],notices={pat:'轻轻摸了摸你的头',cheer:'给你加油啦！',tea:'提醒你喝口水'};
 const pairForm=$('#pairForm'),lobby=$('#lobby');
 let duo=null,pending=null,pollId,previousMode='clock',entering=false;
@@ -779,6 +847,49 @@ function recent(){
 function setFragment(f){
  try{history.replaceState(null,'',location.pathname+location.search+(f?'#'+f:''))}catch{}
 }
+const taskKey=d=>seatId(d.id,d.host)+'-task';
+const planKeys=['focus','short','long','every'];
+function fillPlan(form,plan,task){
+ for(const k of planKeys){form.elements[k].value=plan[k];form.elements[k].disabled=false}
+ form.elements.share.checked=plan.share!==false;
+ form.elements.task.value=task
+}
+function readPlan(form){
+ const result={share:form.elements.share.checked};
+ for(const k of planKeys)result[k]=Number(form.elements[k].value);
+ return result
+}
+function saveLocalPlan(d){
+ lset(taskKey(d),d.task);
+ const {focus,short,long,every,share}=d.state;
+ lset('pair-plan-'+d.host,JSON.stringify({focus,short,long,every,share}))
+}
+function planDialog(){
+ const s=duo.state,form=$('#planForm');
+ fillPlan(form,s,duo.task);
+ const active=!!s.until||s.left<durationPair(s);
+ if(active)form.elements[s.phase].disabled=true;
+ $('#planHint').textContent=active?'当前时段已开始，重置后可修改该时长。其他设置只影响你。':'调整时长和任务不影响同伴。关闭计时分享后，对方只看到你是否在线。';
+ $('#planError').textContent='';
+ $('#myPlan').showModal()
+}
+$('#adjust').onclick=planDialog;
+$('#planForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(!duo||duo.sending)return;
+ const f=e.target,settings=readPlan(f),task=f.elements.task.value.trim(),d=duo;
+ $('#savePlan').disabled=true;
+ try{
+  const ok=await talk('settings',settings);
+  if(duo!==d)return;
+  if(!ok||!Object.keys(settings).every(k=>settings[k]===duo.state[k])){
+   $('#planError').textContent='未能保存。请检查网络或关闭设置后重试。';return
+  }
+  d.task=task;saveLocalPlan(d);pairButtons();$('#myPlan').close();
+  if($('#manage').open)$('#manage').close();
+  say('已更新你的自习安排')
+ }finally{$('#savePlan').disabled=false}
+};
 function showLobby(id=null,host=false,restore=false){
  if(duo||entering)return;
  if($('#breakCard').open)$('#breakCard').close();
@@ -786,11 +897,13 @@ function showLobby(id=null,host=false,restore=false){
  pending={id:id||randomId(),host:joining?host:true,joining};
  const saved=currentSlot(pending.id,pending.host);
  pending.key=saved||randomId();
- $('#intro').textContent=joining?(saved?'回到你们的自习室，接着上次的进度。':'有人邀请你一起自习。加入后，你们会看到同一只翻页钟。'):'把邀请链接发给对方，两个人到齐就能开始。';
+ $('#intro').textContent=joining?(saved?'回到你的座位，接着上次的进度。':'同伴邀请你一起自习。选好自己的时长，随时加入。'):'各自计时，彼此陪伴。创建后就能开始，邀请链接可以稍后再发。';
  $('#enter').textContent=joining?(saved?'回到自习室':'加入自习室'):'创建自习室';
- $('#pairTimes').hidden=$('#rule').hidden=joining;
+ $('#pairTimes').hidden=!!saved;
  $('#returnRoom').hidden=joining||!recent();
- pairForm.elements.focus.value=pom.focus;pairForm.elements.short.value=pom.brief;pairForm.elements.long.value=pom.long;
+ const defaults={focus:pom.focus,short:pom.brief,long:pom.long,every:pom.every,share:true};
+ try{Object.assign(defaults,JSON.parse(lget('pair-plan-'+pending.host)))}catch{}
+ fillPlan(pairForm,defaults,'');
  $('#lobbyError').textContent='';
  if(!lobby.open)lobby.showModal();
  if(restore&&saved)enterPair();
@@ -815,11 +928,15 @@ async function enterPair(){
  if(entering||duo||!pending)return;
  const d=pending;
  entering=true;$('#enter').disabled=true;$('#returnRoom').disabled=true;$('#lobbyError').textContent='正在连接…';
- const times={};for(const k of ['focus','short','long'])times[k]=Number(pairForm.elements[k].value);
+ const times=readPlan(pairForm);
+ const existing=currentSlot(d.id,d.host);
  try{
   const state=await postPair(d,d.joining?'join':'create',times);
   d.state=state;d.host=state.seat===0;d.lastPing=state.event?.at||0;
-  previousMode=mode;duo=d;remember(d);lobby.close();
+  previousMode=mode;duo=d;remember(d);
+  d.task=existing?lget(taskKey(d))||'':pairForm.elements.task.value.trim();
+  if(!existing)saveLocalPlan(d);
+  lobby.close();
   setFragment((d.host?'host=':'room=')+d.id);
   $('#app').classList.add('paired');$('#pairInfo').hidden=false;
   $('#peopleBtn').hidden=false;
@@ -842,28 +959,36 @@ $('#together').onclick=()=>showLobby();
 function peerPresent(d){return !!d.state.other&&Date.now()+d.offset-d.state.other<=35000}
 function pairLabel(s){return s.phase==='focus'?'专注':s.phase==='short'?'短休息':'长休息'}
 function durationPair(s){return s[s.phase]*60000}
+function peerText(d){
+ const s=d.state,p=s.partner;
+ if(d.lost)return '重连中';
+ if(!peerPresent(d))return s.occupied?'暂离':'等待中';
+ if(!p)return '在线';
+ const n=Math.ceil(Math.max(0,p.until?p.until-Date.now()-d.offset:p.left)/1000);
+ const time=pad(Math.floor(n/60))+':'+pad(n%60);
+ if(p.until)return (p.phase==='focus'?'专注 ':'休息 ')+time;
+ if(p.left<p.total)return '暂停 '+time;
+ return p.phase==='focus'?'在线':'准备休息'
+}
 function seats(d){
  const s=d.state;
  return [0,1].map(i=>{
   const me=s.seat===i,active=me||peerPresent(d);
-  return '<span class="'+(active?'':'away')+'"><i class="buddy '+(i?'red':'')+'"></i>'+names[i]+(me?' · 我':d.lost?' · 重连中':active?' · 在线':s.other?' · 暂离':' · 等待中')+'</span>'
+  return '<span class="'+(active?'':'away')+'"><i class="buddy '+(i?'red':'')+'"></i>'+names[i]+(me?' · 我':' · <b class="timeStatus">'+peerText(d)+'</b>')+'</span>'
  }).join('<b class="linker">♡</b>')
 }
-const pairRests={
- short:['各自伸个懒腰，一起喝口水','互相分享一件今天的小事','一起靠在椅背上，闭眼歇一会儿','各自拍一张窗外的风景发给对方','轮流给对方挑一首歌','互相夸一句刚才做得好的事'],
- long:['打个语音电话，聊聊学习之外的事','各自下楼走一圈，回来交换沿途见闻','一起吃点喜欢的东西，聊聊下次见面的计划','各自找一张喜欢的老照片，讲讲那天的故事']
-};
-function sharedReward(d){
- const s=d.state,list=pairRests[s.phase];
- if(!list)return '';
- const seed=parseInt(d.id.slice(0,6),16);
- const ix=s.phase==='long'?s.rounds/4:s.rounds-Math.floor(s.rounds/4);
- return list[(seed+ix)%list.length]
+function myReward(d){
+ const s=d.state;
+ if(s.phase==='focus')return '';
+ const long=s.phase==='long';
+ const custom=(long?pom.longList:pom.shortList).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const list=custom.length?custom:(long?longIdeas:shortIdeas);
+ return list[(parseInt(d.id.slice(0,6),16)+s.seat+s.rounds)%list.length]
 }
 function pairButtons(){
  const d=duo;if(!d)return;
  const s=d.state,focus=s.phase==='focus',running=!!s.until,paused=!running&&s.left<durationPair(s);
- const online=peerPresent(d),waiting=focus&&!running&&!paused&&!online;
+ const online=peerPresent(d);
  const stage=$('#stage');
  stage.classList.add('pom','duo');stage.classList.toggle('resting',!focus);
  $('#app').classList.toggle('ready',online);
@@ -873,27 +998,37 @@ function pairButtons(){
  $('#clock').classList.add('short');
  $('#pairPeople').innerHTML=$('#seats').innerHTML=seats(d);
  const label=pairLabel(s)+(running?'中':paused?'已暂停':'');
- const reward=sharedReward(d);
+ const reward=myReward(d);
  $('#sharedRest').hidden=focus;
  $('#sharedRest span').textContent=reward;
  $('#roomBonus').hidden=focus;
  $('#roomBonus').textContent=reward?'本轮奖励 · '+reward:'';
- $('#roomSummary').textContent=d.lost?'网络中断，正在重连…':label+'  ·  ★ '+s.rounds+' 轮  ·  共 '+s.rounds*s.focus+' 分钟';
- if(reward&&matchMedia('(max-height:700px) and (orientation:landscape)').matches)$('#roomSummary').textContent=label+' · '+reward;
- $('#edit').hidden=focus;
- $('#edit').innerHTML=icon('skip');$('#edit').title='跳过休息';$('#edit').setAttribute('aria-label','跳过休息');
+ $('#currentGoal').textContent=focus?d.task:'';
+ $('#currentGoal').title=d.task;
+ $('#myTime').textContent=d.lost?'网络中断，正在重连…':label+' · ★ '+s.rounds+' 轮 · '+s.minutes+' 分钟';
+ $('#edit').hidden=false;
+ const editLabel=focus?'我的自习安排':'跳过休息';
+ $('#edit').innerHTML=icon(focus?'settings':'skip');$('#edit').title=editLabel;$('#edit').setAttribute('aria-label',editLabel);
  $('#reset').hidden=!running&&!paused;$('#reset').style.opacity='';
- const nextRun=icon(running?'pause':'play')+(running?'暂停':paused?'继续':waiting?'等待同伴':focus?'一起专注':'一起休息');
+ const nextRun=icon(running?'pause':'play')+(running?'暂停':paused?'继续':focus?'开始专注':'开始休息');
  if($('#run').dataset.actionText!==nextRun){$('#run').innerHTML=nextRun;$('#run').dataset.actionText=nextRun}
- for(const b of $$('#detail button, .nudge'))b.disabled=!!(d.sending||d.lost||(b.id==='run'&&waiting));
- $('#quitRoom').textContent=d.host?'结束自习室':'离开自习室';
+ for(const b of $$('#detail button, .nudge'))b.disabled=!!(d.sending||d.lost);
+ $('#quitRoom').textContent=d.host?'关闭整个自习室':'释放我的座位';
  $('#inviteNow').textContent=d.host?'复制邀请链接':'查看自习室';
- $('#format').textContent='专注 '+s.focus+' 分钟 · 短休 '+s.short+' 分钟 · 长休 '+s.long+' 分钟';
+ $('#format').textContent='我的专注 '+s.focus+' 分钟 · 短休 '+s.short+' 分钟 · 长休 '+s.long+' 分钟';
+ $('#awayBtn').disabled=$('#quitRoom').disabled=$('#adjust').disabled=!!d.sending;
+ $('#awayBtn').textContent=d.lost?'返回单人模式':'暂离并保留座位';
  $('#expiry').textContent='房间将于 '+new Date(s.expires-d.offset).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 到期。请用原浏览器返回座位。';
  $('#inviteLabel').hidden=$('#copyInvite').hidden=!d.host;
+ $('#backToSeat').textContent=!running&&!paused&&focus?'回到我的座位':'返回计时';
 }
 function drawPair(animate){
  const d=duo,s=d.state,full=durationPair(s);
+ const peer=peerText(d);
+ if(d.peerDisplay!==peer){
+  d.peerDisplay=peer;
+  $$('.timeStatus').forEach(e=>e.textContent=peer)
+ }
  const left=s.until?Math.min(full,Math.max(0,s.until-Date.now()-d.offset)):s.left;
  const sec=Math.ceil(left/1000),pair=[pad(Math.floor(sec/60)),pad(sec%60)],label=pair.join(':');
  if($('#clock').getAttribute('aria-label')!==label){
@@ -913,9 +1048,9 @@ function schedulePair(){
 function exitPair(msg,forget=true){
  const d=duo;
  clearTimeout(pollId);
- if(forget)lset(seatId(d.id,d.host),null);
+ if(forget){lset(seatId(d.id,d.host),null);lset(taskKey(d),null)}
  duo=null;setFragment('');delete $('#run').dataset.actionText;$('#sharedRest').hidden=true;
- $$('#manage[open],#confirmPair[open]').forEach(el=>el.close());
+ $$('#manage[open],#confirmPair[open],#myPlan[open]').forEach(el=>el.close());
  $('#app').classList.remove('paired','ready');$('#stage').classList.remove('duo');
  $('#pairInfo').hidden=$('#peopleBtn').hidden=true;
  $$('#detail button').forEach(b=>b.disabled=false);
@@ -931,24 +1066,27 @@ async function talk(op,extra={}){
  try{
   const s=await postPair(d,op,{version:d.state.version,...extra});
   if(duo!==d||seq!==d.seq)return;
+  if(op==='away'){exitPair('已暂离，计时暂停，座位已保留',false);return}
   if(op==='leave'){exitPair(d.host?'自习室已结束':'已离开自习室');return}
   const prev=d.state,was=peerPresent(d);
   d.state=s;d.lost=false;
-  if(!was&&peerPresent(d)){if($('#manage').open)$('#copyHint').textContent='同伴已加入，关闭本窗口即可开始。';wakeUI();say(names[1-s.seat]+' 来啦，可以一起开始了')}
+  if(!was&&peerPresent(d)){if($('#manage').open)$('#copyHint').textContent='同伴已加入，双方各自计时。';wakeUI();say(names[1-s.seat]+' 来啦，正在和你一起自习')}
   if(s.phase!==prev.phase||s.version!==prev.version){
-   wakeUI();if(s.phase!==prev.phase)say(s.phase==='focus'?'休息结束，准备下一轮吧':'一起完成了第 '+s.rounds+' 轮，休息 '+s[s.phase]+' 分钟吧')
+   wakeUI();if(s.phase!==prev.phase)say(s.phase==='focus'?'休息结束，准备下一轮吧':'你完成了第 '+s.rounds+' 轮，休息 '+s[s.phase]+' 分钟吧')
   }
   if(op==='ping')say('已送给'+names[1-s.seat]+' ♡');
   if(s.event&&s.event.at>d.lastPing){
    d.lastPing=s.event.at;
    if(s.now-s.event.at<30000)say(names[1-s.seat]+notices[s.event.kind])
   }
+  return true
  }catch(e){
   if(duo!==d||seq!==d.seq)return;
+  if(e.message==='away'){exitPair(errorText.away,false);return}
   if(['expired','unauthorized'].includes(e.message)){exitPair(errorText[e.message]);return}
   if(!errorText[e.message]||e.message==='service'){
    d.lost=true;
-   if(op==='leave'){exitPair('连接中断，已返回单人模式，房间将到期失效。',false);return}
+   if(op==='leave'||op==='away'){exitPair('已返回单人模式，网络中断，未确认房间状态。',false);return}
   }
   if(!polling)say(errorText[e.message]||errorText.service);
  }finally{
@@ -975,13 +1113,15 @@ async function copyInvite(){
 $('#copyInvite').onclick=$('#inviteNow').onclick=copyInvite;
 function pairConfirm(op){
  const host=duo.host;
- const [title,desc]=op==='leave'?(host?['结束自习室？','两个人都会退出，原邀请链接也会失效。']:['离开自习室？','你的座位将空出，房主仍可继续使用这个房间。']):op==='skip'?['跳过本次休息？','双方将一起回到下一轮专注。']:['重置本轮？','双方的本轮计时将归零，已完成的轮次保留。'];
+ const [title,desc]=op==='leave'?(host?['结束自习室？','两人都会退出，原链接失效。如果你先学完了，可以取消并选择「暂离并保留座位」。']:['离开自习室？','你的座位会空出，本次房间进度将清除。选择「暂离」可保留座位。']):op==='skip'?['跳过本次休息？','你将回到下一轮专注，同伴的计时保持不变。']:['重置本轮？','只重置你当前的计时。已完成的轮次和同伴的进度都会保留。'];
  $('#pairQuestion span').textContent=title;$('#why').textContent=desc;
  $('#confirmPair').showModal();
  const version=duo.state.version;
  $('#confirmAct').onclick=()=>{$('#confirmPair').close();if(op!=='leave'&&version!==duo.state.version){say('计时已变化，请重新确认');return}talk(op)}
 }
+$('#backToSeat').onclick=()=>$('#manage').close();
 $('#quitRoom').onclick=()=>pairConfirm('leave');
+$('#awayBtn').onclick=()=>{if(duo.lost)exitPair('连接中断，计时可能仍在继续。',false);else talk('away')};
 $$('.nudge').forEach(b=>b.onclick=()=>talk('ping',{kind:b.dataset.ping}));
 document.addEventListener('visibilitychange',()=>{if(duo&&!document.hidden)talk('wake')});
 window.addEventListener('online',()=>{if(duo)talk('wake')});
